@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const page = location.pathname.split('/').pop() || 'index.html';
-  const groups = {'prediction.html':'columns.html','intervention.html':'columns.html','digital-twins.html':'columns.html','mixed-reality.html':'columns.html','research-map.html':'columns.html','story.html':'guide.html','models.html':'guide.html','history.html':'guide.html','compare.html':'library.html'};
+  const groups = {'index.html':'./','prediction.html':'columns.html','intervention.html':'columns.html','digital-twins.html':'columns.html','mixed-reality.html':'columns.html','research-map.html':'columns.html','story.html':'guide.html','models.html':'guide.html','history.html':'guide.html','compare.html':'library.html'};
   document.querySelectorAll('.site-header nav a').forEach(a => {
     if (a.getAttribute('href') === (groups[page] || page)) a.setAttribute('aria-current','page');
   });

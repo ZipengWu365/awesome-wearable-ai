@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent
 THEMES = {"prediction": "prediction.html", "intervention": "intervention.html", "twin": "digital-twins.html", "interface": "mixed-reality.html"}
 THEME_LABELS = {"prediction": "Health modeling & disease prediction", "intervention": "Intervention & counterfactual reasoning", "twin": "Personal digital twins & simulation", "interface": "Smart wearables & mixed reality"}
-NAV = [("index.html", "Home"), ("columns.html", "Research columns"), ("guide.html", "Research guide"), ("evidence.html", "Evidence"), ("library.html", "Library"), ("sources.html", "Text sources")]
+NAV = [("./", "Home"), ("columns.html", "Research columns"), ("guide.html", "Research guide"), ("evidence.html", "Evidence"), ("library.html", "Library"), ("sources.html", "Text sources")]
 DESCRIPTIONS = {
     "index.html": "Explore wearable AI research on health prediction, causal intervention, personal digital twins and smart-glasses interfaces, with papers and evidence boundaries.",
     "columns.html": "Compare four wearable AI research themes: disease prediction, intervention and counterfactual reasoning, personal digital twins, and mixed-reality interfaces.",
@@ -111,12 +111,12 @@ class Fragments(HTMLParser):
 def header():
     links = "".join(f'<a href="{url}">{label}</a>' for url, label in NAV)
     return f'''<header class="site-header">
-<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Awesome Wearable AI</span></a>
+<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Awesome Wearable AI</span></a>
 <nav id="primary-navigation" aria-label="Primary navigation">{links}<a class="nav-github" href="https://github.com/ZipengWu365/awesome-wearable-ai" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">Menu</button></header>'''
 
 
-def banner(title, text, parent="Home", parent_url="index.html"):
+def banner(title, text, parent="Home", parent_url="./"):
     return f'<div class="page-intro"><nav aria-label="Breadcrumb"><a href="{parent_url}">{parent}</a><span aria-hidden="true"> / </span><span>{title}</span></nav><h1>{title}</h1><p>{text}</p></div>'
 
 
@@ -188,10 +188,12 @@ def build():
     def links(text, current):
         def anchor(m):
             key = m.group(1)
-            if key == "top": return 'href="index.html"'
+            if key == "top": return 'href="./"'
             target = owners.get(key)
             if not target or target == current: return m.group(0)
             fragment = "" if key in {"intelligence", "comparison-lab", "community"} or key.startswith("trend-") else "#" + key
+            if target == "index.html":
+                target = "./"
             return f'href="{target}{fragment}"'
         text = re.sub(r'href="#([^\"]+)"', anchor, text)
         for theme, target in THEMES.items():

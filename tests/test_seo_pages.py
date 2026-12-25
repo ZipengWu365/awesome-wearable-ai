@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 from scripts.render_research_map import build_payload
@@ -77,7 +77,7 @@ class SEOPageTests(unittest.TestCase):
         cls.parsed = ParsedHTML(cls.directory)
 
     def test_canonical_urls_use_the_final_project_domain(self):
-        self.assertEqual("https://zipengwu.me/awesome-wearable-ai/", BASE_URL)
+        self.assertEqual("https://wearable.timeinfra.tech/", BASE_URL)
         self.assertEqual(BASE_URL, canonical_url("index.html"))
         self.assertEqual(BASE_URL + "library.html", canonical_url("library.html"))
         for filename in ("../library.html", "library.html?view=map", "library.html#one", "https://other.org/", "file.js", "", "nested/page.html"):
@@ -179,7 +179,7 @@ class SEOPageTests(unittest.TestCase):
     def test_directory_is_readable_without_script_and_has_normal_navigation(self):
         self.assertEqual(1, self.parsed.tags.count("script"))  # JSON-LD only.
         hrefs = {row.get("href") for row in self.parsed.anchors}
-        self.assertTrue({"index.html", "columns.html", "library.html", "research-map.html", "sources.html"} <= hrefs)
+        self.assertTrue({"./", "columns.html", "library.html", "research-map.html", "sources.html"} <= hrefs)
         self.assertTrue({"prediction.html", "intervention.html", "digital-twins.html", "mixed-reality.html"} <= hrefs)
         schema = json.loads("".join(self.parsed.jsonld))
         self.assertEqual("CollectionPage", schema["@type"])
@@ -249,10 +249,18 @@ class SEOPageTests(unittest.TestCase):
         self.assertEqual({canonical_url(filename) for filename in expected}, set(locations))
         self.assertEqual(len(expected), len(locations))
         self.assertFalse(sitemap.findall(".//{*}lastmod"))
+        robots = (target / "robots.txt").read_text().splitlines()
+        self.assertIn("Sitemap: " + BASE_URL + "sitemap.xml", robots)
         titles, descriptions = [], []
         for filename in expected:
             self.assertTrue((target / filename).is_file(), filename)
-            parsed = ParsedHTML((target / filename).read_text())
+            source = (target / filename).read_text()
+            self.assertNotIn("zipengwu.me/awesome-wearable-ai/", source, filename)
+            parsed = ParsedHTML(source)
+            destinations = [urljoin(canonical_url(filename), a["href"])
+                            for a in parsed.anchors if a.get("href")]
+            self.assertIn(BASE_URL, destinations, filename)
+            self.assertNotIn(BASE_URL + "index.html", destinations, filename)
             canonical = [row["href"] for row in parsed.links if row.get("rel") == "canonical"]
             self.assertEqual([canonical_url(filename)], canonical, filename)
             self.assertEqual(1, len(parsed.title), filename)

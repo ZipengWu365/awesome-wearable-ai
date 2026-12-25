@@ -51,7 +51,7 @@ def fetch(base, url, method='GET'):
     with urlopen(request, timeout=20) as response:
         if response.status != 200:
             raise RuntimeError(f'{method} {url}: HTTP {response.status}')
-        if not first_party(base, url, response.url):
+        if response.url != url or not first_party(base, url, response.url):
             raise RuntimeError(f'{url}: unexpected redirect to {response.url}')
         return response.read() if method == 'GET' else b''
 
@@ -61,13 +61,18 @@ def check(base, version):
     assets = set()
 
     def page(path):
-        url = urljoin(base, path.name) + '?availability=' + version
+        url = urljoin(base, './' if path.name == 'index.html' else path.name) + '?availability=' + version
         body = fetch(base, url)
         if hashlib.sha256(body).digest() != hashlib.sha256(path.read_bytes()).digest():
             raise RuntimeError(f'{path.name}: online content differs from this deployment')
         text = body.decode('utf-8')
         targets = Assets(text).targets
         return {u for target in targets if (u := first_party(base, url, target))}
+
+    for name in ('robots.txt', 'sitemap.xml'):
+        url = urljoin(base, name) + '?availability=' + version
+        if fetch(base, url) != (ROOT / name).read_bytes():
+            raise RuntimeError(f'{name}: online content differs from this deployment')
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         for targets in pool.map(page, pages):

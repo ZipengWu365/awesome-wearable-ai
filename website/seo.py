@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parent
-BASE_URL = "https://zipengwu.me/awesome-wearable-ai/"
+BASE_URL = "https://wearable.timeinfra.tech/"
 SITE_NAME = "Awesome Wearable AI"
 SOCIAL_IMAGE = BASE_URL + "assets/images/hero-wearable-researcher-v3.png"
 SOURCE_FILENAME = "sources.html"
@@ -242,7 +242,7 @@ def render_sources(payload: dict) -> str:
         contents.append('<a href="#intelligence">Dated intelligence snapshot</a>')
     return f'''<!doctype html>
 <html lang="en">{head}<body><a class="skip" href="#content">Skip to source directory</a>
-<header class="header"><a class="brand" href="index.html">{SITE_NAME}</a><nav aria-label="Primary navigation"><a href="index.html">Home</a><a href="columns.html">Research columns</a><a href="library.html">Interactive library</a><a href="research-map.html">Research overview</a><a href="sources.html" aria-current="page">Sources</a><a href="https://github.com/ZipengWu365/awesome-wearable-ai" rel="noreferrer">GitHub</a></nav></header>
+<header class="header"><a class="brand" href="./">{SITE_NAME}</a><nav aria-label="Primary navigation"><a href="./">Home</a><a href="columns.html">Research columns</a><a href="library.html">Interactive library</a><a href="research-map.html">Research overview</a><a href="sources.html" aria-current="page">Sources</a><a href="https://github.com/ZipengWu365/awesome-wearable-ai" rel="noreferrer">GitHub</a></nav></header>
 <main id="content"><div class="intro"><p class="eyebrow">Readable research directory</p><h1>Wearable AI sources &amp; evidence</h1><p>{accepted} accepted records + {watchlist} watchlist candidates. All {len(records)} repository records, grouped by their primary research theme. Use your browser’s Find command to locate a title or keyword.</p><p class="scope">Catalog cutoff: {escape(payload['cutoff'])}. Original records retain their metadata and review status. Additional reading notes list publication dates, venue, study results and source links below.</p></div>
 <div class="layout"><aside class="contents"><p>ON THIS PAGE</p><nav aria-label="Directory themes">{''.join(contents)}</nav><p>Primary counts are unique. Keywords and cross-theme links can overlap. Smart-glasses coverage includes adjacent enabling work.</p></aside><div>{''.join(groups)}{intelligence}</div></div></main>
 <footer class="footnote">Registry v{escape(str(payload['version']))} · Catalog cutoff {escape(payload['cutoff'])} · <a href="library.html">Interactive library</a> · <a href="columns.html">Research columns</a> · <a href="https://github.com/ZipengWu365/awesome-wearable-ai">Source repository</a></footer></body></html>
