@@ -162,7 +162,7 @@ def build():
     payload = json.loads(data_match.group(1))
     editorial = validate_editorial(json.loads((ROOT / 'editorial-briefs.json').read_text()), payload)
     data_3d = explorer['build_3d_payload'](payload, editorial)
-    (ROOT / 'explorer3d-data.js').write_text(explorer['serialize_3d_data_js'](data_3d), encoding='utf-8')
+    (ROOT / 'explorer3d-data.js').write_bytes(explorer['serialize_3d_data_js'](data_3d).encode('utf-8'))
     head = source[source.index("<head>"):source.index("</head>") + len("</head>")]
     footer = fragments[".site-footer"]
     shelf = fragments["detail-shelf"] + '<div class="shelf-backdrop" hidden></div>'
