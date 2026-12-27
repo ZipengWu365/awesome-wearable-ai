@@ -1,7 +1,7 @@
 {
-  "edited_on": "2026-11-13",
-  "repository_commit": "8f7678982b418dc9bef1580df75e7c760825468c",
-  "scope": "Research summaries across the existing collection and November additions from Nature Portfolio, NeurIPS, ICML and ICLR. Paper dates, manuscript revisions and website addition dates are shown separately.",
+  "edited_on": "2026-12-28",
+  "repository_commit": "e1a9c6dc1266e95bed3b1fe5b5d1dd5995741ee2",
+  "scope": "Research summaries across the existing collection plus November and December 2026 additions from Nature Portfolio, Science Advances, PNAS Nexus, NeurIPS, ICML and ICLR. Paper dates, manuscript revisions and website addition dates are shown separately.",
   "columns": {
     "prediction": {
       "description": "From human activity recognition to health modeling: body signals, digital measures and models for monitoring health and predicting disease risk.",
@@ -55,28 +55,30 @@
         {
           "start": 2026,
           "end": 2026,
-          "headline": "Learn across sensors and test transfer to new settings",
-          "change": "xMAE builds physiological timing into training. EEG-X handles changing EEG layouts, and EmoPhone tests transfer across people and collection waves.",
+          "headline": "Benchmark openly against strong baselines and expose real-world confounders",
+          "change": "OpenMHC tests foundation models against XGBoost on 67M hours. xMAE and EEG-X transfer across sensors, ALS and CKM studies test clinical sensitivity, and npj Biosensing flags PPG strap pressure.",
           "meaning": "Reusable models need tests that reflect changes in the sensor, user and recording conditions.",
           "limit": "Reported gains use different tasks and metrics; each comparison is reported with its own setup.",
           "ids": [
-            "signal-xmae-icml-2026",
-            "signal-eeg-x-neurips-2026",
-            "signal-emophone-neurips-2026"
+            "signal-openmhc-neurips-2026",
+            "signal-als-wearable-gait-2026",
+            "signal-ppg-contact-pressure-2026",
+            "signal-xmae-icml-2026"
           ]
         }
       ],
-      "headline": "Models learn across body signals; new benchmarks test where they transfer",
-      "summary": "xMAE uses the timing between ECG and PPG. BioX-Bridge transfers knowledge between signal types, and EEG-X reuses models across headsets. New benchmarks test longer recordings and changes between study populations. The common question is whether a reusable model still works when the task, person or sensor changes.",
+      "headline": "Open benchmarks, real-world clinical sensitivity and physical confounders test wearable models",
+      "summary": "OpenMHC opens 67 million participant-hours to benchmark foundation models directly against tuned XGBoost. xMAE, BioX-Bridge and EEG-X improve cross-sensor transfer, while late-2026 clinical studies quantify multi-organ CKM Health Age and 52-week ALS gait decline. At the same time, a 29-study review exposes strap contact pressure as a hidden PPG confounder.",
       "status": "Our comparison of the cited model and benchmark studies",
       "use": "For health-data teams: compare the signals available, the test population and the adaptation cost. The consumer-API study is a useful check on what heart rate and step counts can predict.",
-      "takeaway": "EEG-X reports a 1.67-percentage-point gain in one cross-device test. xMAE improves 15 of 19 tested tasks. EmoPhone adds repeated collection waves for testing changes over time.",
+      "takeaway": "OpenMHC shows tuned XGBoost remains competitive with wearable foundation models. ALS ankle wearables detect mobility decline hidden from ALSFRS-RSE, while strap pressure quietly distorts PPG and cuffless blood pressure.",
       "ids": [
+        "signal-openmhc-neurips-2026",
+        "signal-als-wearable-gait-2026",
+        "signal-ckm-wearable-age-2026",
+        "signal-ppg-contact-pressure-2026",
         "signal-xmae-icml-2026",
-        "signal-biox-bridge-iclr-2026",
-        "signal-eeg-x-neurips-2026",
-        "signal-hearts-icml-2026",
-        "signal-wearable-api-craving-2026"
+        "signal-eeg-x-neurips-2026"
       ],
       "dimensions": [
         {
@@ -141,6 +143,20 @@
       ],
       "stories": [
         {
+          "id": "signal-openmhc-neurips-2026",
+          "name": "OpenMHC benchmark",
+          "date": "2026-12-06 conference · NeurIPS 2026",
+          "headline": "Benchmark wearable foundation models openly against strong classical baselines",
+          "change": "Releases over 67 million participant-hours from 11,894 My Heart Counts participants across up to 19 sensor channels with open model weights.",
+          "result": "Standardized benchmarks across outcome prediction, imputation and forecasting show carefully tuned XGBoost remains highly competitive with recent wearable foundation models.",
+          "before": "Proprietary wearable cohorts and closed weights prevented reproducible head-to-head tests against strong tabular baselines.",
+          "benefit": "Teams can audit whether pretraining actually beats fast classical baselines on messy consumer logs before paying scaling costs.",
+          "condition": "Consumer Apple HealthKit recordings from opt-in My Heart Counts participants across up to 170 health and behavioral variables.",
+          "source": "https://openreview.net/forum?id=k2uUeLCrQq",
+          "locator": "NeurIPS 2026 Evaluations and Datasets Track abstract and benchmark summary",
+          "checked_on": "2026-12-28"
+        },
+        {
           "id": "signal-eeg-x-neurips-2026",
           "name": "EEG-X",
           "date": "2026-11-10 manuscript update · NeurIPS 2026",
@@ -167,26 +183,14 @@
           "source": "https://arxiv.org/abs/2609.16581",
           "locator": "November v2 full paper: dataset and cross-wave results",
           "checked_on": "2026-11-13"
-        },
-        {
-          "id": "signal-xmae-icml-2026",
-          "name": "xMAE",
-          "date": "2026-05-01 first manuscript · ICML 2026",
-          "headline": "Teach a model how heart and pulse signals are related",
-          "change": "Masked reconstruction across ECG and PPG teaches a model to preserve the delay between heart electrical activity and the peripheral pulse.",
-          "result": "The paper reports stronger performance than unimodal and multimodal baselines on 15 of 19 downstream tasks.",
-          "before": "Pretraining often treats ECG and PPG as interchangeable views, losing their physiological timing relationship.",
-          "benefit": "Known relationships between sensors can guide pretraining and improve transfer across devices.",
-          "condition": "The 19 tasks include cardiovascular outcomes, laboratory results, sleep stages and demographic attributes.",
-          "source": "https://proceedings.mlr.press/v306/zhou26u.html",
-          "locator": "Formal proceedings abstract and cross-modal reconstruction method",
-          "checked_on": "2026-11-13"
         }
       ],
-      "latest_summary": "EEG-X tests transfer across headsets. EmoPhone adds multiple years of real-life sensing data. ICML and ICLR papers add cross-signal learning and health-reasoning tests.",
+      "latest_summary": "December additions add the 67M-hour OpenMHC benchmark (NeurIPS 2026), 52-week ALS wearable gait endpoints, multi-organ CKM Health Age (npj Digital Medicine) and the 29-study PPG contact-pressure confounder review (npj Biosensing).",
       "latest_ids": [
-        "signal-eeg-x-neurips-2026",
-        "signal-emophone-neurips-2026"
+        "signal-openmhc-neurips-2026",
+        "signal-als-wearable-gait-2026",
+        "signal-ckm-wearable-age-2026",
+        "signal-ppg-contact-pressure-2026"
       ]
     },
     "intervention": {
@@ -365,10 +369,11 @@
           "checked_on": "2026-10-08"
         }
       ],
-      "latest_summary": "A Nature health assistant coordinates analysis and coaching. A November EEG study detects errors during avatar and electrically stimulated arm movements.",
+      "latest_summary": "Personal Health Agent (Nature) coordinates wearable analysis and coaching, EEG movement-error detection targets closed-loop stimulation, and a December Science Advances randomized pilot tests digital-avatar-guided post-stroke rehabilitation.",
       "latest_ids": [
         "signal-pha-nature-2026",
-        "signal-eeg-movement-errors-2026"
+        "signal-eeg-movement-errors-2026",
+        "signal-stroke-digital-avatar-2026"
       ]
     },
     "twin": {
@@ -388,22 +393,25 @@
         {
           "start": 2026,
           "end": 2026,
-          "headline": "Check forecast errors and update the personal model",
-          "change": "The ICU glucose study tests error-triggered adaptation with 15- and 30-minute forecasts. Another diabetes study uses weekly retraining and daily feedback.",
+          "headline": "Combine physics priors, fast error updates and pilot clinical tests",
+          "change": "Science Advances personalizes post-stroke locomotion avatars from five IMUs and tests task titration in a 21-patient pilot. ICU glucose and PNAS Nexus brain-twin studies define update loops and credibility checks.",
           "meaning": "A personal model can be designed around a measurable update loop, with a defined task and time horizon.",
           "limit": "The ICU study is retrospective and evaluates forecasting; the daily-feedback study is a separate small trial.",
           "ids": [
-            "signal-septic-glucose-twin-2026",
-            "signal-t2d-predictive-twin-2026"
+            "signal-stroke-digital-avatar-2026",
+            "signal-brain-digital-twin-2026",
+            "signal-septic-glucose-twin-2026"
           ]
         }
       ],
-      "headline": "Personal models update their predictions as new measurements arrive",
-      "summary": "The new ICU glucose study tests a concrete update loop: predict, check the next measurements and adapt when errors grow. Earlier diabetes studies connect personal models to treatment adjustment or daily feedback. The engineering choices are what the model represents, how it updates and which decision it informs.",
+      "headline": "Physics-hybrid avatars and error-triggered updates turn personal twins into testable workflows",
+      "summary": "Science Advances personalizes a physics-based post-stroke locomotion avatar from a single 20-meter five-IMU walk and tests it in a 28-day randomized pilot. PNAS Nexus codifies verification and uncertainty for brain digital twins, alongside error-triggered ICU glucose adaptation and diabetes care trials.",
       "status": "Our comparison of individual glucose models and treatment frameworks",
       "use": "For teams building personal models: specify the measurements, prediction horizon and update rule. Keep forecast evaluation and treatment evaluation distinct in the development plan.",
-      "takeaway": "The October study adapts a pretrained model to ten ICU patients in seconds on a laptop, then tests rolling 15- and 30-minute glucose forecasts.",
+      "takeaway": "The December Science Advances avatar reached ~95% attainable slope posture accuracy (80% on stairs) and boosted pilot Fugl-Meyer scores by 6.0 versus 3.7 points (n = 21). Broader multi-month causal twins remain an open frontier.",
       "ids": [
+        "signal-stroke-digital-avatar-2026",
+        "signal-brain-digital-twin-2026",
         "signal-septic-glucose-twin-2026",
         "signal-t2d-predictive-twin-2026",
         "intervention-aid-digital-twin-coadaptation-2025"
@@ -469,6 +477,20 @@
       ],
       "stories": [
         {
+          "id": "signal-stroke-digital-avatar-2026",
+          "name": "Post-stroke generative digital avatar",
+          "date": "2026-12-11 published · Science Advances",
+          "headline": "Personalize a physics-based locomotion avatar from five wearable IMUs",
+          "change": "Hybrid imitation learning with a healthy-motion prior turns one 20-meter flat walk into patient-specific predictions for slopes and stairs.",
+          "result": "Across 11 stroke inpatients, predicted postures reached about 95% attainable accuracy for slopes and 80% for stairs; a 28-day multicenter randomized pilot (n = 21) improved Fugl-Meyer lower-extremity scores by 6.0 versus 3.7 points (P < 0.05).",
+          "before": "Clinical stroke assessments produced static impairment scores without predicting task-specific mobility on slopes or stairs.",
+          "benefit": "Demonstrates how brief wearable IMU sensing plus physics priors can guide individualized rehabilitation task titration.",
+          "condition": "11 stroke inpatients for posture prediction validation and a 21-patient, 28-day multicenter randomized feasibility pilot.",
+          "source": "https://www.science.org/doi/10.1126/sciadv.aeh3739",
+          "locator": "Abstract and multicenter pilot feasibility results",
+          "checked_on": "2026-12-28"
+        },
+        {
           "id": "signal-septic-glucose-twin-2026",
           "name": "Adaptive ICU glucose twin",
           "date": "2026-10-01 published · npj Metabolic Health and Disease",
@@ -495,25 +517,12 @@
           "source": "https://www.nature.com/articles/s44401-026-00118-8",
           "locator": "Methods: participant selection and model updates; results",
           "checked_on": "2026-10-08"
-        },
-        {
-          "id": "intervention-aid-digital-twin-coadaptation-2025",
-          "name": "Twin-supported insulin-delivery trial",
-          "date": "May 2025 · earlier comparison study",
-          "headline": "Test the personal model inside a treatment system",
-          "change": "Individual glucose-insulin models support treatment adjustment as part of a larger care package.",
-          "result": "The repository’s source review reports 72 participants over six months and improved time in the target glucose range for the full package.",
-          "before": "The study compares twin-guided adjustment with conventional feedback around automated insulin delivery.",
-          "benefit": "An earlier trial of treatment decisions supported by a personal model.",
-          "condition": "Six-month, 72-participant diabetes trial of the full twin-supported treatment package.",
-          "source": "https://www.nature.com/articles/s41746-025-01679-y",
-          "locator": "Repository source review: aid-twin-baseline-2025",
-          "checked_on": "2026-10-04",
-          "verification": "Existing source review retained; original page could not be reopened in this check"
         }
       ],
-      "latest_summary": "An October glucose study tests rapid patient adaptation and error-triggered updates. Its data come from ICU monitoring; earlier work covers personal diabetes feedback and insulin care.",
+      "latest_summary": "December adds a Science Advances wearable-informed post-stroke digital avatar tested in a 28-day randomized pilot and a PNAS Nexus verification framework for brain neural digital twins, alongside adaptive ICU glucose updates.",
       "latest_ids": [
+        "signal-stroke-digital-avatar-2026",
+        "signal-brain-digital-twin-2026",
         "signal-septic-glucose-twin-2026"
       ]
     },
@@ -576,18 +585,20 @@
           "meaning": "Input stability and usable output surfaces are practical design targets alongside richer software.",
           "limit": "These studies evaluate research prototypes; their tasks and sensors differ.",
           "ids": [
+            "signal-recyclable-eskin-2026",
             "signal-stable-emg-electrodes-2026",
             "signal-magnetic-muscle-interface-2026",
             "signal-pixel-fibre-nature-2026"
           ]
         }
       ],
-      "headline": "More stable body input and touch displays expand wearable interaction",
-      "summary": "New electrodes keep muscle-signal decoding stable for days. Magnetic beads let an external sensor measure muscle movement directly. Pixel fibres turn a garment sleeve into a touch-sensitive display. These studies address different parts of an interface: acquiring signals, controlling a device and showing information.",
+      "headline": "More stable body input, textile displays and closed-loop recyclable e-skin advance wearable interfaces",
+      "summary": "Carbon-nanotube dry electrodes keep EMG control stable for 14 days, magnetic beads track muscle mechanics, pixel fibres add touch displays to clothing, and a December Nature Communications platform introduces two-component closed-loop recyclable soft pressure e-skins with digital traceability.",
       "status": "Our comparison of sensing and interaction prototypes",
       "use": "For wearable-interface teams: compare calibration effort, movement tracking and interaction tasks. Separate laboratory prototypes from products available to users.",
       "takeaway": "The dry-electrode study maintains EMG control for 14 days without retraining. The textile prototype combines a 96 × 54-pixel display with touch input.",
       "ids": [
+        "signal-recyclable-eskin-2026",
         "signal-stable-emg-electrodes-2026",
         "signal-magnetic-muscle-interface-2026",
         "signal-pixel-fibre-nature-2026"
@@ -658,6 +669,20 @@
       ],
       "stories": [
         {
+          "id": "signal-recyclable-eskin-2026",
+          "name": "Closed-loop recyclable e-skin",
+          "date": "2026-12-19 published · Nature Communications",
+          "headline": "Build soft pressure e-skins that recycle cleanly without losing sensitivity",
+          "change": "Simplifies soft epidermal pressure sensors to a hollow-dome SIS dielectric and silver flake electrodes recoverable in green solvent with digital lifecycle passports.",
+          "result": "Recovers both elastomer and silver electrodes by vacuum filtration in anisole and refabricates sensors without performance degradation.",
+          "before": "Complex multi-material epidermal patches created disposable electronic waste after short use.",
+          "benefit": "Connects high-sensitivity soft body interfaces with circular recycling and digital traceability.",
+          "condition": "Laboratory e-skin prototype fabrication and recycling cycles; long-term human skin wear remains future work.",
+          "source": "https://www.nature.com/articles/s41467-026-80566-w",
+          "locator": "Abstract and closed-loop recycling evaluation",
+          "checked_on": "2026-12-28"
+        },
+        {
           "id": "signal-stable-emg-electrodes-2026",
           "name": "Multi-day EMG electrodes",
           "date": "2026-10-13 published · Nature Communications",
@@ -684,24 +709,11 @@
           "source": "https://www.nature.com/articles/s44460-026-00157-6",
           "locator": "Abstract and three-participant cursor-control experiment",
           "checked_on": "2026-11-13"
-        },
-        {
-          "id": "signal-pixel-fibre-nature-2026",
-          "name": "Touch-sensitive textile display",
-          "date": "2026-10-21 published · Nature",
-          "headline": "A garment sleeve becomes a touch-sensitive display",
-          "change": "One fibre architecture combines individually addressable LEDs, connections and touch sensing in a garment sleeve.",
-          "result": "The prototype has 96 × 54 pixels, 8-bit colour and 30 frames per second, with touch input and wireless image transfer.",
-          "before": "Fibre displays separated display circuitry from touch localization.",
-          "benefit": "Clothing can display information and accept touch input at the same surface.",
-          "condition": "The 30-frame rate is for video without audio; synchronized audio-video was demonstrated at 25 frames per second.",
-          "source": "https://www.nature.com/articles/s41586-026-11128-9",
-          "locator": "Abstract and supplementary video demonstrations",
-          "checked_on": "2026-11-13"
         }
       ],
-      "latest_summary": "Nature-family papers add longer-lasting EMG input, magnetic muscle tracking and a touch-sensitive garment display. Each improves a different part of wearable interaction.",
+      "latest_summary": "December adds closed-loop recyclable soft e-skin pressure sensors (Nature Communications) alongside 14-day dry EMG electrodes, magnetic muscle tracking and touch-sensitive textile displays.",
       "latest_ids": [
+        "signal-recyclable-eskin-2026",
         "signal-magnetic-muscle-interface-2026",
         "signal-pixel-fibre-nature-2026"
       ]

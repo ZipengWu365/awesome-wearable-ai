@@ -62,7 +62,11 @@
         "sleeplm-icml-2026": "physiology",
         "biox-bridge-iclr-2026": "physiology",
         "himae-iclr-2026": "physiology",
-        "glucofm-neurips-review-2026": "physiology"
+        "glucofm-neurips-review-2026": "physiology",
+        "openmhc-neurips-2026": "data",
+        "ppg-contact-pressure-2026": "tools",
+        "ckm-wearable-age-2026": "risk",
+        "als-wearable-gait-2026": "activity"
       },
       "featured": [
         "dataset-opportunity",
@@ -118,7 +122,9 @@
       ],
       "signal_branches": {
         "pha-nature-2026": "feedback",
-        "eeg-movement-errors-2026": "rehabilitation"
+        "eeg-movement-errors-2026": "rehabilitation",
+        "stroke-digital-avatar-2026": "rehabilitation",
+        "brain-digital-twin-2026": "causal"
       },
       "featured": [
         "method-msm-2000",
@@ -161,7 +167,9 @@
       ],
       "signal_branches": {
         "t2d-predictive-twin-2026": "feedback",
-        "septic-glucose-twin-2026": "simulation"
+        "septic-glucose-twin-2026": "simulation",
+        "stroke-digital-avatar-2026": "simulation",
+        "brain-digital-twin-2026": "framework"
       },
       "featured": [
         "intervention-aid-digital-twin-coadaptation-2025",
@@ -201,7 +209,9 @@
         "meta-display-expansion-2026": "apps",
         "pixel-fibre-nature-2026": "apps",
         "stable-emg-electrodes-2026": "body",
-        "magnetic-muscle-interface-2026": "body"
+        "magnetic-muscle-interface-2026": "body",
+        "recyclable-eskin-2026": "body",
+        "ppg-contact-pressure-2026": "body"
       },
       "featured": [
         "dataset-ego4d",

@@ -1,22 +1,24 @@
 {
-  "reviewed_on": "2026-11-13",
+  "reviewed_on": "2026-12-28",
   "window": {
     "start": "2026-10-05",
-    "end": "2026-11-13"
+    "end": "2026-12-28"
   },
-  "coverage_note": "November additions cover Nature Portfolio research and 2026 NeurIPS, ICML and ICLR papers. Each entry gives its source date and publication status; earlier work remains available for comparison. Original registry totals retain their existing cutoff.",
+  "coverage_note": "November and December 2026 additions cover Nature Portfolio, Science Advances, PNAS Nexus and 2026 NeurIPS, ICML and ICLR papers checked through 28 December 2026. Each entry gives its source date, publication status and explicit limits; original registry totals retain their cutoff.",
   "assessments": [
     {
       "route": "prediction",
       "kind": "emerging_pattern",
-      "headline": "Models learn across signals, devices and longer records",
-      "summary": "xMAE uses ECG-PPG timing, BioX-Bridge transfers between signals and EEG-X transfers across headsets. HEARTS and EmoPhone test reasoning and changes in recording conditions.",
-      "limit": "Results are task-specific; the wearable-API study reports weak substance-use and craving prediction even after personalization.",
+      "headline": "Open benchmarks and physical confounders now test wearable foundation models",
+      "summary": "OpenMHC benchmarks 67M participant-hours against XGBoost, xMAE and EEG-X test cross-sensor transfer, CKM Health Age and ALS gait studies target clinical sensitivity, and a 29-study review exposes PPG contact pressure as a hidden confounder.",
+      "limit": "Tuned classical models like XGBoost remain competitive on consumer logs, and mechanical strap pressure or API limits still constrain real-world accuracy.",
       "signal_ids": [
+        "openmhc-neurips-2026",
+        "als-wearable-gait-2026",
+        "ckm-wearable-age-2026",
+        "ppg-contact-pressure-2026",
         "xmae-icml-2026",
-        "biox-bridge-iclr-2026",
         "eeg-x-neurips-2026",
-        "hearts-icml-2026",
         "emophone-neurips-2026",
         "wearable-api-craving-2026"
       ]
@@ -24,21 +26,24 @@
     {
       "route": "intervention",
       "kind": "emerging_pattern",
-      "headline": "Personal health data enter coaching and movement feedback",
-      "summary": "The Personal Health Agent coordinates analysis and coaching. EEG movement-error detection supplies a feedback signal for stimulation systems.",
-      "limit": "These new studies measure conversation quality and laboratory error detection; treatment outcomes remain reported with the existing trials.",
+      "headline": "Wearable health agents and avatar-guided rehab push toward measurable outcomes",
+      "summary": "Personal Health Agent coordinates analysis and coaching, EEG movement-error feedback targets stimulation loops, and a Science Advances post-stroke digital avatar pilot reports higher Fugl-Meyer gains in a 28-day randomized study.",
+      "limit": "Assistant evaluations still rely on role-played personas and the stroke avatar randomized pilot enrolled 21 patients; larger outcome trials remain essential.",
       "signal_ids": [
         "pha-nature-2026",
-        "eeg-movement-errors-2026"
+        "eeg-movement-errors-2026",
+        "stroke-digital-avatar-2026"
       ]
     },
     {
       "route": "twin",
       "kind": "emerging_pattern",
-      "headline": "Personal models update when new measurements arrive",
-      "summary": "The ICU glucose twin tests fast patient adaptation and error-triggered updates. Earlier diabetes work links model updates to daily feedback and treatment support.",
-      "limit": "The new ICU study uses ten patients' retrospective glucose recordings; the evaluated output is a short-horizon forecast.",
+      "headline": "Physics-hybrid avatars and error-triggered updates make personal twins concrete",
+      "summary": "Science Advances personalizes post-stroke locomotion avatars from a 20-meter IMU walk, PNAS Nexus codifies brain-twin verification and uncertainty, and ICU and T2D glucose studies test fast error-triggered adaptation.",
+      "limit": "Current validations remain small and task-bounded (11 inpatients and a 21-patient pilot for stroke locomotion; 10 retrospective ICU patients for short-horizon glucose).",
       "signal_ids": [
+        "stroke-digital-avatar-2026",
+        "brain-digital-twin-2026",
         "septic-glucose-twin-2026",
         "t2d-predictive-twin-2026",
         "aid-twin-baseline-2025"
@@ -47,10 +52,12 @@
     {
       "route": "interface",
       "kind": "emerging_pattern",
-      "headline": "Wearable input stays stable longer, and clothing adds touch displays",
-      "summary": "Dry electrodes reduce repeated calibration, implanted magnets track muscle mechanics and pixel fibres combine display with touch input.",
-      "limit": "The new studies evaluate research interfaces and prototypes; the magnetic-control experiment uses a virtual prosthetic cursor.",
+      "headline": "Interfaces advance toward multi-day stability, textile displays and recyclable e-skin",
+      "summary": "Dry EMG electrodes hold decoding across 14 days, magnetic beads track muscle mechanics, pixel fibres embed touch displays in clothing, and Nature Communications introduces closed-loop recyclable soft e-skin.",
+      "limit": "Hardware breakthroughs remain laboratory prototypes; PPG contact-pressure confounding also shows how skin mechanics shape every wearable interface.",
       "signal_ids": [
+        "recyclable-eskin-2026",
+        "ppg-contact-pressure-2026",
         "stable-emg-electrodes-2026",
         "magnetic-muscle-interface-2026",
         "pixel-fibre-nature-2026"
@@ -818,6 +825,320 @@
         "Glucose",
         "Foundation models",
         "Conference status"
+      ]
+    },
+    {
+      "id": "openmhc-neurips-2026",
+      "route": "prediction",
+      "secondary_routes": [],
+      "types": [
+        "data",
+        "performance",
+        "direction"
+      ],
+      "publication_date": "2026-06-25",
+      "event_date": "2026-12-06",
+      "verified_on": "2026-12-28",
+      "temporal_role": "update",
+      "evidence_level": "peer_reviewed",
+      "added_on": "2026-12-28",
+      "short_name": "OpenMHC benchmark",
+      "title": "OpenMHC: Accelerating the Science of Wearable Foundation Models",
+      "venue": "NeurIPS 2026",
+      "publication_status": "Accepted Evaluations and Datasets Track paper",
+      "article_type": "Open dataset and benchmark",
+      "resource_type": "dataset",
+      "registry_ids": [],
+      "before": "Large longitudinal wearable cohorts and foundation model training pipelines remained mostly proprietary and hard to compare directly against classical models.",
+      "after": "OpenMHC releases over 67 million participant-hours across up to 19 sensor channels from 11,894 participants alongside open weights and standardized tasks.",
+      "evidence": "Benchmarks cover outcome prediction, multivariate imputation and forecasting across 170 health and behavioral variables; carefully tuned XGBoost remains competitive with recent wearable foundation models.",
+      "limit": "Data derive from Apple HealthKit opt-in participants in the My Heart Counts app; competitive tabular baselines underscore that scaling alone does not guarantee superiority.",
+      "implication": "Researchers can test whether wearable foundation models genuinely outperform strong classical baselines on realistic, messy consumer logs.",
+      "availability": "Broad-access research dataset, code and open foundation model weights.",
+      "comparison": {
+        "baseline": "Carefully tuned classical machine learning pipelines including XGBoost.",
+        "result": "Recent wearable and time-series foundation models perform strongly, while tuned XGBoost remains highly competitive across standardized outcome prediction tasks.",
+        "conditions": "My Heart Counts cohort (11,894 participants, over 67M participant-hours, up to 19 sensor channels); NeurIPS 2026 Evaluations and Datasets Track."
+      },
+      "sources": [
+        {
+          "title": "OpenReview NeurIPS 2026 forum",
+          "url": "https://openreview.net/forum?id=k2uUeLCrQq"
+        },
+        {
+          "title": "Dated arXiv manuscript",
+          "url": "https://arxiv.org/abs/2607.16235"
+        }
+      ],
+      "keywords": [
+        "Open benchmark",
+        "Wearable foundation models",
+        "Consumer wearables",
+        "XGBoost baseline"
+      ]
+    },
+    {
+      "id": "ppg-contact-pressure-2026",
+      "route": "prediction",
+      "secondary_routes": [
+        "interface"
+      ],
+      "types": [
+        "hardware",
+        "data",
+        "direction"
+      ],
+      "publication_date": "2026-11-15",
+      "event_date": "2026-11-15",
+      "verified_on": "2026-12-28",
+      "temporal_role": "update",
+      "evidence_level": "peer_reviewed",
+      "added_on": "2026-12-28",
+      "short_name": "PPG contact-pressure confounder",
+      "title": "Sensor-skin contact pressure as a hidden confounder in wearable photoplethysmography biosensing",
+      "venue": "npj Biosensing",
+      "publication_status": "Published review article",
+      "article_type": "Systematic experimental evidence review",
+      "resource_type": "measure",
+      "registry_ids": [],
+      "before": "Wearable PPG studies and cuffless blood-pressure models rarely measured or standardized strap contact pressure during data collection.",
+      "after": "A systematic synthesis of 29 experimental studies maps how insufficient pressure amplifies motion artifacts while excessive pressure compresses vessels and flattens the dicrotic notch.",
+      "evidence": "Across 29 PPG and cuffless blood-pressure studies, visually cleaner waveforms did not consistently translate into lower blood-pressure estimation error, and optimal pressure varied by body site and sensor design.",
+      "limit": "Experimental protocols across the 29 reviewed studies were heterogeneous, preventing a single universal pressure threshold.",
+      "implication": "PPG foundation models and cuffless blood-pressure benchmarks need pressure-aware hardware reporting to avoid silent mechanical confounding.",
+      "availability": "Published open-access review article in npj Biosensing.",
+      "sources": [
+        {
+          "title": "npj Biosensing article",
+          "url": "https://www.nature.com/articles/s44328-026-00120-y"
+        }
+      ],
+      "keywords": [
+        "PPG",
+        "Contact pressure",
+        "Confounder",
+        "Cuffless blood pressure"
+      ]
+    },
+    {
+      "id": "ckm-wearable-age-2026",
+      "route": "prediction",
+      "secondary_routes": [],
+      "types": [
+        "method",
+        "data",
+        "direction"
+      ],
+      "publication_date": "2026-11-17",
+      "event_date": "2026-11-17",
+      "verified_on": "2026-12-28",
+      "temporal_role": "update",
+      "evidence_level": "peer_reviewed",
+      "added_on": "2026-12-28",
+      "short_name": "CKM wearable Health Age",
+      "title": "Cardiovascular-kidney-metabolic health age using wearables and blood biomarkers",
+      "venue": "npj Digital Medicine",
+      "publication_status": "Published research article",
+      "article_type": "Multi-organ wearable phenotyping study",
+      "resource_type": "measure",
+      "registry_ids": [],
+      "before": "Biological-age scores typically focused on a single organ or static laboratory values without connecting daily wearable habits to multi-system CKM risk.",
+      "after": "Continuous step counts, Active Zone Minutes and resting heart rate are combined with Chol/HDL, eGFR and HOMA-IR to profile cardiovascular, kidney and metabolic deviance.",
+      "evidence": "In a US cohort of 819 adults, 29.0% showed significant subclinical impairment (13.3% cardiovascular, 9.1% metabolic, 6.25% renal); cardiovascular and metabolic deviations correlated (r = 0.26, p < 0.001) while early kidney impairment appeared independently.",
+      "limit": "Findings come from a cross-sectional cohort of 819 participants; longitudinal disease incidence and intervention benefits remain untested.",
+      "implication": "Pairing passive smartwatch features with routine blood tests can expose early single-organ deviations, though kidney risk still requires laboratory biomarkers.",
+      "availability": "Published article in npj Digital Medicine with companion arXiv manuscript.",
+      "sources": [
+        {
+          "title": "npj Digital Medicine article",
+          "url": "https://www.nature.com/articles/s41746-026-03433-4"
+        },
+        {
+          "title": "arXiv manuscript",
+          "url": "https://arxiv.org/abs/2603.27787"
+        }
+      ],
+      "keywords": [
+        "CKM syndrome",
+        "Health age",
+        "Digital biomarkers",
+        "Multi-organ phenotyping"
+      ]
+    },
+    {
+      "id": "als-wearable-gait-2026",
+      "route": "prediction",
+      "secondary_routes": [],
+      "types": [
+        "data",
+        "performance",
+        "direction"
+      ],
+      "publication_date": "2026-12-15",
+      "event_date": "2026-12-15",
+      "verified_on": "2026-12-28",
+      "temporal_role": "update",
+      "evidence_level": "peer_reviewed",
+      "added_on": "2026-12-28",
+      "short_name": "ALS longitudinal wearable gait",
+      "title": "Quantifying longitudinal gait changes in ALS using wearable digital health technology metrics",
+      "venue": "npj Digital Medicine",
+      "publication_status": "Published research article",
+      "article_type": "Longitudinal digital endpoint study",
+      "resource_type": "measure",
+      "registry_ids": [],
+      "before": "Clinical ALS progression tracking depended heavily on episodic, self-reported ALSFRS-R questionnaires that can miss subtle real-world mobility loss.",
+      "after": "Ankle-worn wearable sensors track six longitudinal gait dimensions (volume, speed, intensity, similarity, variability and fragmentation) continuously over 52 weeks.",
+      "evidence": "Across 182 individuals with ALS followed for 52 weeks, wearable gait metrics detected significant functional decline even among participants whose self-reported ALSFRS-RSE walking scores stayed stable.",
+      "limit": "Observational natural-history cohort of ambulatory patients; formal regulatory qualification as a standalone trial primary endpoint still requires broader validation.",
+      "implication": "Passive free-living gait endpoints can raise sensitivity to motor progression and reduce patient visit burden in neurological trials.",
+      "availability": "Published open-access study in npj Digital Medicine.",
+      "comparison": {
+        "baseline": "Self-reported ALS Functional Rating Scale-Revised (ALSFRS-RSE) walking scores.",
+        "result": "Ankle-worn gait metrics captured greater relative longitudinal change and detected significant decline even when ALSFRS-RSE walking scores remained unchanged.",
+        "conditions": "182 individuals with ALS in a 52-week natural history cohort using continuous ankle inertial sensing."
+      },
+      "sources": [
+        {
+          "title": "npj Digital Medicine article",
+          "url": "https://www.nature.com/articles/s41746-026-03704-0"
+        }
+      ],
+      "keywords": [
+        "ALS",
+        "Digital endpoints",
+        "Longitudinal gait",
+        "Neurological wearables"
+      ]
+    },
+    {
+      "id": "stroke-digital-avatar-2026",
+      "route": "twin",
+      "secondary_routes": [
+        "intervention"
+      ],
+      "types": [
+        "method",
+        "performance",
+        "direction"
+      ],
+      "publication_date": "2026-12-11",
+      "event_date": "2026-12-11",
+      "verified_on": "2026-12-28",
+      "temporal_role": "update",
+      "evidence_level": "peer_reviewed",
+      "added_on": "2026-12-28",
+      "short_name": "Post-stroke generative digital avatar",
+      "title": "Wearable-informed generative digital avatars predict task-conditioned post-stroke locomotion",
+      "venue": "Science Advances",
+      "publication_status": "Published research article",
+      "article_type": "Physics-hybrid digital twin and pilot trial",
+      "resource_type": "intervention",
+      "registry_ids": [],
+      "before": "Post-stroke gait evaluations produced static impairment scores without simulating whether an individual could negotiate slopes or stairs.",
+      "after": "Five wearable IMUs recorded during a single 20-meter flat walk personalize a physics-based digital avatar via hybrid imitation learning to predict slope and stair locomotion.",
+      "evidence": "Across 11 stroke inpatients, predicted postures reached about 95% of practically attainable accuracy for slope ascent and 80% for stair climbing; in a 28-day multicenter randomized pilot (n = 21), avatar-guided task titration increased Fugl-Meyer lower-extremity scores by 6.0 versus 3.7 points for control (P < 0.05).",
+      "limit": "Biomechanics validation involved 11 inpatients and the randomized feasibility trial enrolled 21 participants over 28 days; larger confirmatory rehabilitation trials are still required.",
+      "implication": "Combining brief wearable IMU recordings with physics priors turns a personal digital twin into an actionable rehabilitation planning tool.",
+      "availability": "Published open-access research article in Science Advances.",
+      "comparison": {
+        "baseline": "Conventional rehabilitation planning without scenario-specific digital avatar predictions.",
+        "result": "Mean Fugl-Meyer lower-extremity score change of 6.0 versus 3.7 points (P < 0.05); posture prediction achieved ~95% attainable accuracy on slopes and 80% on stairs.",
+        "conditions": "11 stroke inpatients for locomotion prediction validation; n = 21 multicenter randomized pilot feasibility study over 28 days."
+      },
+      "sources": [
+        {
+          "title": "Science Advances article",
+          "url": "https://www.science.org/doi/10.1126/sciadv.aeh3739"
+        }
+      ],
+      "keywords": [
+        "Personal digital twin",
+        "Physics-hybrid avatar",
+        "Post-stroke rehabilitation",
+        "Wearable IMU"
+      ]
+    },
+    {
+      "id": "brain-digital-twin-2026",
+      "route": "twin",
+      "secondary_routes": [
+        "intervention"
+      ],
+      "types": [
+        "method",
+        "direction"
+      ],
+      "publication_date": "2026-11-23",
+      "event_date": "2026-11-23",
+      "verified_on": "2026-12-28",
+      "temporal_role": "update",
+      "evidence_level": "peer_reviewed",
+      "added_on": "2026-12-28",
+      "short_name": "Brain neural digital twin framework",
+      "title": "Digital twin of brain neural systems: Opportunities for computational mechanics and AI",
+      "venue": "PNAS Nexus",
+      "publication_status": "Published perspective article",
+      "article_type": "Credibility and architecture framework",
+      "resource_type": "method",
+      "registry_ids": [],
+      "before": "Neurological digital twin proposals lacked a shared verification, validation and uncertainty quantification blueprint linking electrophysiology, tissue mechanics and AI surrogates.",
+      "after": "Defines a closed observation-prediction-decision-observation brain digital twin loop with five explicit AI roles: model construction, inverse personalization, surrogates, data assimilation and uncertainty quantification.",
+      "evidence": "Maps the framework across seven neurological application domains and outlines verification, validation and credibility criteria required before clinical translation.",
+      "limit": "Conceptual and architectural perspective rather than an empirical patient trial.",
+      "implication": "Gives digital-twin teams a structured checklist for separating physics-grounded uncertainty estimation from unverified neural surrogates.",
+      "availability": "Published open-access article in PNAS Nexus.",
+      "sources": [
+        {
+          "title": "PNAS Nexus article",
+          "url": "https://doi.org/10.1093/pnasnexus/pgag414"
+        }
+      ],
+      "keywords": [
+        "Brain digital twin",
+        "Uncertainty quantification",
+        "Verification and validation",
+        "Physics-informed AI"
+      ]
+    },
+    {
+      "id": "recyclable-eskin-2026",
+      "route": "interface",
+      "secondary_routes": [],
+      "types": [
+        "hardware",
+        "direction"
+      ],
+      "publication_date": "2026-12-19",
+      "event_date": "2026-12-19",
+      "verified_on": "2026-12-28",
+      "temporal_role": "update",
+      "evidence_level": "peer_reviewed",
+      "added_on": "2026-12-28",
+      "short_name": "Closed-loop recyclable e-skin",
+      "title": "Ecodesigned soft pressure sensors for closed-loop recyclable and digitally traceable electronic-skin platforms",
+      "venue": "Nature Communications",
+      "publication_status": "Published research article",
+      "article_type": "Sustainable soft interface prototype",
+      "resource_type": "infrastructure",
+      "registry_ids": [],
+      "before": "Soft epidermal tactile sensors combined hard-to-separate composites that created single-use electronic waste after short wear.",
+      "after": "Uses two cleanly separable components (a hollow-dome SIS block copolymer dielectric and silver flake electrodes) recoverable via green-solvent filtration and tracked with digital product passports.",
+      "evidence": "Demonstrates high pressure sensitivity and closed-loop material recovery in anisole without performance degradation when refabricated into new sensors.",
+      "limit": "Evaluated as laboratory e-skin prototypes; multi-week continuous human-skin durability and clinical workflow validation remain open.",
+      "implication": "Shows that next-generation wearable skin interfaces can pair high tactile fidelity with circular hardware reuse and lifecycle traceability.",
+      "availability": "Published open-access research article in Nature Communications.",
+      "sources": [
+        {
+          "title": "Nature Communications article",
+          "url": "https://www.nature.com/articles/s41467-026-80566-w"
+        }
+      ],
+      "keywords": [
+        "Electronic skin",
+        "Soft pressure sensor",
+        "Closed-loop recycling",
+        "Sustainable wearables"
       ]
     }
   ]

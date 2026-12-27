@@ -1,4 +1,4 @@
-"""November reading additions: provenance, full coverage and unchanged originals."""
+"""November and December 2026 reading additions: provenance, full coverage and unchanged originals."""
 import copy
 from datetime import date
 import json
@@ -9,11 +9,11 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / 'website'
-additions = json.loads((SITE / 'literature-updates.json').read_text())
-original = json.loads((ROOT / 'assets/research-map/technology-radar.json').read_text())
+additions = json.loads((SITE / 'literature-updates.json').read_text(encoding='utf-8'))
+original = json.loads((ROOT / 'assets/research-map/technology-radar.json').read_text(encoding='utf-8'))
 merge = runpy.run_path(str(SITE / 'research_updates.py'))['merge_updates']
 payload = json.loads(re.search(r'<script id="research-data" type="application/json">(.*?)</script>',
-                              (SITE / 'research-map.html').read_text(), re.S)[1])
+                              (SITE / 'research-map.html').read_text(encoding='utf-8'), re.S)[1])
 
 
 class LiteratureUpdateTests(unittest.TestCase):
@@ -23,23 +23,27 @@ class LiteratureUpdateTests(unittest.TestCase):
         self.assertEqual(original, before)
         self.assertEqual(combined['signals'][:len(original['signals'])], original['signals'])
         self.assertEqual(combined, payload['radar'])
-        registry = json.loads((ROOT / 'generated/registry.json').read_text())
+        registry = json.loads((ROOT / 'generated/registry.json').read_text(encoding='utf-8'))
         self.assertEqual(len(payload['records']), 441)
         by_id = {r['id']:r for r in payload['records']}
         for r in registry['records'] + registry['watchlist']:
             self.assertEqual(r, {key:by_id[r['id']][key] for key in r})
 
     def test_new_papers_have_publication_status_dates_and_landing_links(self):
-        self.assertEqual(additions['reviewed_on'], '2026-11-13')
-        self.assertEqual(len(additions['signals']), 16)
-        self.assertEqual(sum(not s['registry_ids'] for s in additions['signals']), 15)
+        self.assertEqual(additions['reviewed_on'], '2026-12-28')
+        self.assertEqual(len(additions['signals']), 23)
+        self.assertEqual(sum(not s['registry_ids'] for s in additions['signals']), 22)
         venues = {s['venue'] for s in additions['signals']}
-        self.assertTrue({'Nature','Nature Communications','NeurIPS 2026','ICML 2026','ICLR 2026'} <= venues)
+        self.assertTrue({
+            'Nature', 'Nature Communications', 'Science Advances',
+            'npj Digital Medicine', 'npj Biosensing', 'PNAS Nexus',
+            'NeurIPS 2026', 'ICML 2026', 'ICLR 2026',
+        } <= venues)
         for s in additions['signals']:
             for key in ('short_name','title','venue','publication_status','article_type','resource_type'):
                 self.assertTrue(s[key])
             for key in ('publication_date','event_date','verified_on','added_on'):
-                self.assertLessEqual(date.fromisoformat(s[key]), date(2026,11,13))
+                self.assertLessEqual(date.fromisoformat(s[key]), date(2026,12,28))
             for link in s['sources']:
                 self.assertTrue(link['url'].startswith('https://'))
                 self.assertNotRegex(link['url'], r'/pdf/|\.pdf(?:[?#]|$)')

@@ -34,29 +34,260 @@
 <meta name="twitter:image:alt" content="Wearable AI research illustration">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://wearable.timeinfra.tech/#webpage","url":"https://wearable.timeinfra.tech/","name":"Wearable AI research evolution \u00b7 Awesome Wearable AI","description":"Explore wearable AI research on health prediction, causal intervention, personal digital twins and smart-glasses interfaces, with papers and evidence boundaries.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wearable.timeinfra.tech/#website","url":"https://wearable.timeinfra.tech/","name":"Awesome Wearable AI"}}</script>
 <link rel="stylesheet" href="navigation.css?v=03d1765407e8">
+<link rel="stylesheet" href="explorer3d.css?v=d93f61b27402">
 </head>
 <body class="page-home" data-scene="0"><a class="skip-link" href="#page-content">Skip to page content</a><header class="site-header">
-<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Awesome Wearable AI</span></a>
+<div class="brand-cluster"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Awesome Wearable AI</span></a><a class="ecosystem-pill" href="https://timeinfra.tech/" target="_blank" rel="noreferrer" title="Part of the TimeInfra ecosystem"><span aria-hidden="true">←</span> TimeInfra</a></div>
 <nav id="primary-navigation" aria-label="Primary navigation"><a href="./">Home</a><a href="columns.html">Research columns</a><a href="guide.html">Research guide</a><a href="evidence.html">Evidence</a><a href="library.html">Library</a><a href="sources.html">Text sources</a><a class="nav-github" href="https://github.com/ZipengWu365/awesome-wearable-ai" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
-<button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">Menu</button></header><main id="page-content"><section class="home-intro" id="overview" aria-labelledby="home-title">
-      <div class="home-art" aria-hidden="true"></div>
-      <div class="home-content">
-        <p class="eyebrow">AWESOME WEARABLE AI · RESEARCH EVOLUTION</p>
-        <h1 id="home-title">Wearable AI.<br><em>Health prediction,<br>action &amp; simulation.</em></h1>
-        <p class="home-description">Start with human activity recognition. Explore health and disease models, interventions informed by wearable measurements and health records, individual digital-twin simulations, and smart wearables with mixed-reality interfaces.</p>
-        <nav class="home-themes" aria-label="Four research themes">
-          <a href="prediction.html"><span>01</span>Health modeling &amp; disease prediction</a>
-          <a href="intervention.html"><span>02</span>Intervention &amp; counterfactual reasoning</a>
-          <a href="digital-twins.html"><span>03</span>Personal digital twins &amp; simulation</a>
-          <a href="mixed-reality.html"><span>04</span>Smart wearables &amp; mixed reality</a>
-        </nav>
-        <div class="home-actions">
-          <a class="primary-button" href="columns.html">Explore research columns <span aria-hidden="true">→</span></a>
-          <a class="home-library" href="library.html">Browse the research library <span aria-hidden="true">↗</span></a>
+<button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">Menu</button></header><main id="page-content"><section class="home-intro home-intro-3d" id="overview" aria-labelledby="home-title">
+      <div class="home-hero-grid">
+        <div class="home-content">
+          <a class="wa-edition-pill" href="#home-publications-title"><span class="wa-pill-dot" aria-hidden="true"></span><span>TimeInfra Atlas · 396 accepted · 45 watchlist · <span class="wa-nowrap">Updated 2026-12-28 →</span></span></a>
+          <h1 id="home-title">Wearable AI.<br><em>From body signals to<br>real health action.</em></h1>
+          <p class="home-description">A plain-language, evidence-checked map of <strong>what frontier wearable AI teams are building right now</strong>, which open research problems remain unsolved, and what is proven in patients versus still lab-stage.</p>
+          <div class="home-actions">
+            <a class="primary-button wa-cta-3d" href="#frontier-brief">30-sec Frontier Brief <span aria-hidden="true">↓</span></a>
+            <a class="wa-cta-secondary" href="#explore-3d">Explore 3D Stack <span aria-hidden="true">↓</span></a>
+            <a class="home-library" href="library.html">Search 396 records <span aria-hidden="true">↗</span></a>
+          </div>
+          <nav class="home-themes" aria-label="Four research themes">
+            <a href="prediction.html"><span>01</span>Health modeling &amp; disease prediction</a>
+            <a href="intervention.html"><span>02</span>Intervention &amp; counterfactual reasoning</a>
+            <a href="digital-twins.html"><span>03</span>Personal digital twins &amp; simulation</a>
+            <a href="mixed-reality.html"><span>04</span>Smart wearables &amp; mixed reality</a>
+          </nav>
+          <p class="home-edition">Quick jumps: <a href="#frontier-brief">What’s moving in Dec 2026</a> · <a href="#explore-3d">6-layer 3D stack</a> · <a href="#home-publications-title">22 new 2026 papers</a> · <a href="history.html#history-3d">3D Timeline</a></p>
         </div>
-        <p class="home-edition">Research overview updated <time datetime="2026-11-13">13 Nov 2026</time><span aria-hidden="true"> · </span><a href="#home-publications-title">Read the new journal and conference papers</a></p>
+        <div class="wa-sphere-col">
+          <div class="wa-sphere" id="hero-3d-stage">
+            <canvas id="hero-3d-canvas" role="img" aria-label="Interactive 3D rotating four-column wearable AI prism surrounded by orbiting physiological biosignal rings"></canvas>
+            <button id="hero-3d-pause" type="button" aria-label="Pause 3D prism animation" title="Pause 3D prism animation">
+              <svg width="15" height="15" aria-hidden="true" viewBox="0 0 16 16"><path d="M5 3v10m6-10v10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <p class="wa-sphere-cap"><a href="#explore-3d">Drag to tilt · Unfold all 6 wearable AI layers in 3D ↓</a></p>
+        </div>
       </div>
-    </section><section class="home-directory" aria-labelledby="home-columns"><p class="eyebrow">CHOOSE A RESEARCH COLUMN</p><h2 id="home-columns">Four areas of wearable AI research</h2><p>Start with a research tree, then read the trends and complete literature for that area.</p><div class="page-directory"><a class="directory-card" href="prediction.html" style="--theme:#087f8c"><span>COLUMN 01</span><h3>Health modeling &amp; disease prediction</h3><p>From human activity recognition to health modeling: body signals, digital measures and models for monitoring health and predicting disease risk.</p><b>Explore this topic</b></a><a class="directory-card" href="intervention.html" style="--theme:#5266c8"><span>COLUMN 02</span><h3>Intervention &amp; counterfactual reasoning</h3><p>Use wearable data and health records to compare possible actions, design adaptive support and test treatment effects.</p><b>Explore this topic</b></a><a class="directory-card" href="digital-twins.html" style="--theme:#9264b5"><span>COLUMN 03</span><h3>Personal digital twins &amp; simulation</h3><p>Models of an individual&#x27;s changing physiology, updated with personal data to simulate possible trajectories and treatment choices.</p><b>Explore this topic</b></a><a class="directory-card" href="mixed-reality.html" style="--theme:#b97936"><span>COLUMN 04</span><h3>Smart wearables &amp; mixed reality</h3><p>Wearable sensing, body input and mixed reality as potential ways to display and interact with a personal digital twin.</p><b>Explore this topic</b></a></div></section><section class="home-publications" aria-labelledby="home-publications-title"><p class="eyebrow">READING UPDATE · 13 NOVEMBER 2026</p><h2 id="home-publications-title">New journal and conference papers</h2><p>15 added papers from Nature Portfolio and the 2026 NeurIPS, ICML and ICLR conferences, plus a conference update for GlucoFM. Publication dates and manuscript revisions are shown with each paper.</p><div class="home-publication-grid"><article class="home-publication" style="--theme:#087f8c"><h3>Health modeling &amp; disease prediction</h3><p>EEG-X tests transfer across headsets. EmoPhone adds multiple years of real-life sensing data. ICML and ICLR papers add cross-signal learning and health-reasoning tests.</p><div><a href="prediction.html#signal-eeg-x-neurips-2026">EEG-X</a><a href="prediction.html#signal-emophone-neurips-2026">EmoPhone</a></div><a class="home-paper-index" href="prediction.html#column-new-papers">All new reading in this column</a></article><article class="home-publication" style="--theme:#5266c8"><h3>Intervention &amp; counterfactual reasoning</h3><p>A Nature health assistant coordinates analysis and coaching. A November EEG study detects errors during avatar and electrically stimulated arm movements.</p><div><a href="intervention.html#signal-pha-nature-2026">Personal Health Agent</a><a href="intervention.html#signal-eeg-movement-errors-2026">EEG movement-error feedback</a></div><a class="home-paper-index" href="intervention.html#column-new-papers">All new reading in this column</a></article><article class="home-publication" style="--theme:#9264b5"><h3>Personal digital twins &amp; simulation</h3><p>An October glucose study tests rapid patient adaptation and error-triggered updates. Its data come from ICU monitoring; earlier work covers personal diabetes feedback and insulin care.</p><div><a href="digital-twins.html#signal-septic-glucose-twin-2026">Adaptive ICU glucose twin</a></div><a class="home-paper-index" href="digital-twins.html#column-new-papers">All new reading in this column</a></article><article class="home-publication" style="--theme:#b97936"><h3>Smart wearables &amp; mixed reality</h3><p>Nature-family papers add longer-lasting EMG input, magnetic muscle tracking and a touch-sensitive garment display. Each improves a different part of wearable interaction.</p><div><a href="mixed-reality.html#signal-magnetic-muscle-interface-2026">Magnetic muscle sensing</a><a href="mixed-reality.html#signal-pixel-fibre-nature-2026">Touch-sensitive textile display</a></div><a class="home-paper-index" href="mixed-reality.html#column-new-papers">All new reading in this column</a></article></div></section><section id="research-path" class="home-research-path" aria-labelledby="research-path-title">
+    </section><section id="frontier-brief" class="wa-frontier-section" aria-labelledby="frontier-brief-title">
+      <div class="wa-band">
+        <div>
+          <p class="eyebrow">30-SECOND BRIEFING · CHECKED 2026-12-28</p>
+          <h2 id="frontier-brief-title">What frontier teams are doing right now — and what to watch</h2>
+          <p>Skip the jargon. Here is the fast snapshot of what changed through December 2026, which open problems matter most, and which track fits your work.</p>
+        </div>
+        <a href="#home-publications-title">Jump to all 22 recent papers ↓</a>
+      </div>
+
+      <div class="wa-snapshot-grid">
+        <article class="wa-snap-card snap-now">
+          <div class="wa-snap-head"><span class="wa-snap-tag">FRONTIER NOW</span><h3>4 shifts defining late 2026</h3></div>
+          <ul>
+            <li><strong>Open reality checks:</strong> <a href="prediction.html#signal-openmhc-neurips-2026">OpenMHC</a> opens 67M wearable hours &amp; weights for head-to-head tests.</li>
+            <li><strong>Sensitive clinical endpoints:</strong> Ankle sensors catch 52-week <a href="prediction.html#signal-als-wearable-gait-2026">ALS gait</a> loss missed by questionnaires; <a href="prediction.html#signal-ckm-wearable-age-2026">CKM Health Age</a> fuses watch + blood tests.</li>
+            <li><strong>Physics-hybrid personal twins:</strong> <a href="digital-twins.html#signal-stroke-digital-avatar-2026">Science Advances (Dec)</a> turns a 20m five-IMU walk into a post-stroke avatar tested in a 28-day pilot.</li>
+            <li><strong>Durable, circular interfaces:</strong> 14-day dry EMG, touch-display textiles, and <a href="mixed-reality.html#signal-recyclable-eskin-2026">recyclable e-skin</a> (Nat Commun, Dec).</li>
+          </ul>
+        </article>
+
+        <article class="wa-snap-card snap-problems">
+          <div class="wa-snap-head"><span class="wa-snap-tag">OPEN PROBLEMS</span><h3>4 bottlenecks still unsolved</h3></div>
+          <ul>
+            <li><strong>Beating strong classical models:</strong> Carefully tuned <strong>XGBoost</strong> still rivals large wearable foundation models on messy consumer logs.</li>
+            <li><strong>Hidden hardware confounders:</strong> <a href="prediction.html#signal-ppg-contact-pressure-2026">Strap contact pressure</a> silently distorts PPG &amp; cuffless blood pressure across 29 studies.</li>
+            <li><strong>Prediction ≠ treatment benefit:</strong> High risk AUROC does not prove nudges work; behavioral prompts decay and null RCTs remain common.</li>
+            <li><strong>Small twin &amp; MR cohorts:</strong> Personal twin trials remain small (n = 10–21) and smart-glasses health loops are still prototype-stage.</li>
+          </ul>
+        </article>
+
+        <article class="wa-snap-card snap-watch">
+          <div class="wa-snap-head"><span class="wa-snap-tag">MUST-KNOW WATCHLIST</span><h3>High-leverage areas for 2026–2027</h3></div>
+          <ul>
+            <li><strong>Physics + AI twins:</strong> Combining biomechanical/metabolic priors with uncertainty checks (<a href="digital-twins.html#signal-brain-digital-twin-2026">PNAS Nexus</a>) beats black-box extrapolation.</li>
+            <li><strong>Agentic health coaches:</strong> Multi-agent coordinators (<a href="intervention.html#signal-pha-nature-2026">Nature PHA</a>) raise reply quality — next test is real prospective patient trials.</li>
+            <li><strong>Pressure-aware &amp; cross-wave sensing:</strong> Benchmarks spanning years (<a href="prediction.html#signal-emophone-neurips-2026">EmoPhone</a>) and hardware physics separate lasting gains from overfitting.</li>
+            <li><strong>On-device &amp; e-textile UX:</strong> Compact smartwatch encoders (<a href="prediction.html#signal-himae-iclr-2026">HiMAE</a>) and garment touch displays push AI off the cloud.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="wa-fit-head">
+        <h3>Which research track fits you best?</h3>
+        <span>Click “See in 3D” on any track to decompose how that workflow works step by step.</span>
+      </div>
+      <div class="wa-fit-grid">
+        <article class="wa-fit-card" style="--fit-tone:#087f8c"><div class="wa-fit-top"><span class="wa-fit-pill">Best for ML &amp; Signal Teams</span><span class="wa-fit-num">01</span></div><h3>Can wearable models transfer across sensors and beat tuned XGBoost?</h3><p class="wa-fit-now"><strong>Now:</strong> OpenMHC (NeurIPS 2026, 67M hrs) tests foundation models openly against XGBoost, while late-2026 npj studies detect 52-week ALS gait loss and multi-organ CKM Health Age.</p><p class="wa-fit-watch"><strong>Watch out:</strong> High benchmark scores on one clean cohort often drop across devices, years, or consumer APIs (Fitbit craving AUROC ~0.57–0.62).</p><div class="wa-fit-actions"><a class="wa-fit-paper" href="prediction.html#signal-openmhc-neurips-2026">Start with: OpenMHC (NeurIPS 2026) →</a><a class="wa-fit-3d" href="#explore-3d" data-load-case="prediction">See in 3D ↓</a></div></article><article class="wa-fit-card" style="--fit-tone:#5266c8"><div class="wa-fit-top"><span class="wa-fit-pill">Best for Clinical &amp; Behavioral Trials</span><span class="wa-fit-num">02</span></div><h3>Does an AI nudge or health coach actually improve patient outcomes?</h3><p class="wa-fit-now"><strong>Now:</strong> Nature&#x27;s Personal Health Agent coordinates wearable analysis + coaching (72.8% expert quality), EEG error signals guide stimulation, and Dec 2026 stroke avatars enter randomized rehab pilots.</p><p class="wa-fit-watch"><strong>Watch out:</strong> Role-played health persona scores (45 people) measure conversation quality, not real patient health improvement.</p><div class="wa-fit-actions"><a class="wa-fit-paper" href="intervention.html#signal-pha-nature-2026">Start with: Personal Health Agent (Nature) →</a><a class="wa-fit-3d" href="#explore-3d" data-load-case="intervention">See in 3D ↓</a></div></article><article class="wa-fit-card" style="--fit-tone:#9264b5"><div class="wa-fit-top"><span class="wa-fit-pill">Best for Simulation &amp; Digital Twins</span><span class="wa-fit-num">03</span></div><h3>Can a personal model update from brief wearable data to guide care?</h3><p class="wa-fit-now"><strong>Now:</strong> Science Advances (Dec 2026) personalizes a physics post-stroke avatar from one 20m five-IMU walk (+6.0 vs +3.7 pilot Fugl-Meyer); PNAS Nexus defines brain-twin credibility; ICU twins adapt in seconds.</p><p class="wa-fit-watch"><strong>Watch out:</strong> Only 2 primary registry records + 5 updates directly test personal twins (backed by 60 cross-linked papers) — general multi-organ human twins do not yet exist.</p><div class="wa-fit-actions"><a class="wa-fit-paper" href="digital-twins.html#signal-stroke-digital-avatar-2026">Start with: Post-stroke avatar (Sci Adv Dec 2026) →</a><a class="wa-fit-3d" href="#explore-3d" data-load-case="twin">See in 3D ↓</a></div></article><article class="wa-fit-card" style="--fit-tone:#b97936"><div class="wa-fit-top"><span class="wa-fit-pill">Best for HCI, Hardware &amp; XR Teams</span><span class="wa-fit-num">04</span></div><h3>How do skin sensors, textiles &amp; glasses capture intent reliably?</h3><p class="wa-fit-now"><strong>Now:</strong> 14-day dry EMG electrodes, magnetic muscle sensing (Nature Sensors), touch-display pixel fibres (Nature), and closed-loop recyclable soft e-skins (Nat Commun, Dec 2026).</p><p class="wa-fit-watch"><strong>Watch out:</strong> Vendor smart-glasses announcements (Meta DAT 1.0) and virtual cursor demos are tagged separately from peer-reviewed health outcome trials.</p><div class="wa-fit-actions"><a class="wa-fit-paper" href="mixed-reality.html#signal-recyclable-eskin-2026">Start with: Recyclable e-skin (Nat Commun Dec 2026) →</a><a class="wa-fit-3d" href="#explore-3d" data-load-case="interface">See in 3D ↓</a></div></article>
+      </div>
+    </section><section id="explore-3d" class="wa3d-section" aria-labelledby="wa3d-heading">
+      <div class="wa-band">
+        <div>
+          <p class="eyebrow">INTERACTIVE 3D ARCHITECTURE DECOMPOSITION</p>
+          <h2 id="wa3d-heading">See How Wearable AI Actually Works — Split Into 6 3D Layers</h2>
+          <p>Pick any of the four tracks below, drag to rotate, or click any glass slice to isolate one step — from raw body signals down to what is proven in clinics today.</p>
+        </div>
+        <a href="columns.html">Open all four column timelines →</a>
+      </div>
+
+      <div class="wa3d-cases" role="group" aria-label="Choose a wearable AI research column scenario">
+        <button type="button" class="wa3d-case-btn" data-case="prediction" style="--case-tone:#087f8c" aria-pressed="true"><span class="wa3d-case-dot"></span><span class="wa3d-case-text"><strong>01 · Health Prediction</strong><small>281 accepted · 19 updates</small></span></button><button type="button" class="wa3d-case-btn" data-case="intervention" style="--case-tone:#5266c8" aria-pressed="false"><span class="wa3d-case-dot"></span><span class="wa3d-case-text"><strong>02 · Causal Intervention</strong><small>91 accepted · 9 updates</small></span></button><button type="button" class="wa3d-case-btn" data-case="twin" style="--case-tone:#9264b5" aria-pressed="false"><span class="wa3d-case-dot"></span><span class="wa3d-case-text"><strong>03 · Personal Digital Twins</strong><small>2 accepted · 7 updates</small></span></button><button type="button" class="wa3d-case-btn" data-case="interface" style="--case-tone:#b97936" aria-pressed="false"><span class="wa3d-case-dot"></span><span class="wa3d-case-text"><strong>04 · Mixed Reality</strong><small>22 accepted · 9 updates</small></span></button>
+      </div>
+
+      <div class="wa3d-story-strip" id="wa3d-story-strip" aria-live="polite">
+        <span class="wa3d-story-badge">KEY TAKEAWAY</span>
+        <p id="wa3d-story-text">Plain takeaway: Watch signals (Layer 1) feed foundation models (Layer 2) and risk scores (Layer 3) — notice Layer 6&#x27;s Clinic bar stays short because high benchmark AUROC alone does not prove clinical care benefit.</p>
+      </div>
+
+      <div class="wa3d-shell" id="wa3d-root">
+        <div class="wa3d-stage-col">
+          <div class="wa3d-stage-bar">
+            <div class="wa3d-legend">
+              <span class="wa3d-key"><span class="wa3d-swatch a"></span><span id="wa3d-leg-a">ECG / primary signal</span></span>
+              <span class="wa3d-key"><span class="wa3d-swatch b"></span><span id="wa3d-leg-b">PPG / companion signal</span></span>
+              <span class="wa3d-key"><span class="wa3d-swatch scan"></span><span>Event slice</span></span>
+            </div>
+            <div class="wa3d-toolbar-right">
+              <div class="wa3d-layout-group" role="group" aria-label="3D stack layout">
+                <button type="button" class="wa3d-layout-btn" data-layout="prism" aria-pressed="true">3D Prism</button>
+                <button type="button" class="wa3d-layout-btn" data-layout="cascade" aria-pressed="false">Cascade</button>
+              </div>
+              <div class="wa3d-cam-group" role="group" aria-label="3D camera preset">
+                <button type="button" class="wa3d-cam-btn" data-view="iso" aria-pressed="true">3D</button>
+                <button type="button" class="wa3d-cam-btn" data-view="front" aria-pressed="false">Front</button>
+                <button type="button" class="wa3d-cam-btn" data-view="side" aria-pressed="false">Side</button>
+                <button type="button" class="wa3d-cam-btn" data-view="top" aria-pressed="false">Top</button>
+                <button type="button" class="wa3d-cam-btn" data-view="reset" aria-pressed="false">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wa3d-canvas-wrap">
+            <canvas id="wa3d-canvas" role="img" aria-label="Interactive 3D exploded stack of six Wearable AI layers: Body Signals, AI Models, Health Scores, What-If Causal, Action and Twins, and Proof Check."></canvas>
+            <div class="wa3d-axis-note" id="wa3d-axis-note">Drag to orbit · Click any slice · X: Time · Y: Signal/effect · Z: 6 Stack Layers</div>
+            <div class="wa3d-zoom-pad" aria-label="Zoom controls">
+              <button type="button" class="wa3d-zoom-btn" id="wa3d-zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" class="wa3d-zoom-btn" id="wa3d-zoom-out" aria-label="Zoom out">−</button>
+            </div>
+          </div>
+
+          <div class="wa3d-controls">
+            <div class="wa3d-play-row">
+              <button type="button" class="wa3d-action-btn tour" id="wa3d-tour" aria-pressed="false">Guided tour</button>
+              <button type="button" class="wa3d-action-btn" id="wa3d-play" aria-pressed="false">Play scan</button>
+            </div>
+            <div class="wa3d-slider-field">
+              <div class="wa3d-slider-head">
+                <label for="wa3d-time">Scan event slice</label>
+                <output id="wa3d-time-out" for="wa3d-time">06.1s</output>
+              </div>
+              <input id="wa3d-time" type="range" min="0" max="63" value="32" step="1">
+            </div>
+            <div class="wa3d-slider-field">
+              <div class="wa3d-slider-head">
+                <label for="wa3d-explode">Explode layers</label>
+                <output id="wa3d-explode-out" for="wa3d-explode">84%</output>
+              </div>
+              <input id="wa3d-explode" type="range" min="0" max="100" value="84" step="1">
+            </div>
+          </div>
+          <p class="wa3d-stage-footnote">Waveforms are conceptual schematics synced across layers to clarify mechanisms; counts, citations, and evidence bounds come directly from the verified atlas.</p>
+        </div>
+
+        <aside class="wa3d-inspector" aria-live="polite">
+          <div class="wa3d-case-head">
+            <span class="wa3d-badge teal" id="wa3d-badge">High lab accuracy · Baselines &amp; physics confounders matter</span>
+            <h3 id="wa3d-title">Health modeling &amp; disease prediction</h3>
+            <span class="wa3d-best-fit" id="wa3d-best-fit">Best for ML researchers, signal engineers &amp; biomarker teams</span>
+          </div>
+
+          <div class="wa3d-kpi-strip">
+            <div class="wa3d-kpi">
+              <span>Column records</span>
+              <strong id="wa3d-kpi-records">281 + 10 linked</strong>
+            </div>
+            <div class="wa3d-kpi highlight">
+              <span>2026 updates</span>
+              <strong id="wa3d-kpi-signals">19 verified</strong>
+            </div>
+          </div>
+
+          <div class="wa3d-layers-head">
+            <span>Click a layer to isolate in 3D</span>
+            <button type="button" class="wa3d-all-btn" id="wa3d-show-all">Show all 6</button>
+          </div>
+          <div class="wa3d-layer-list" role="group" aria-label="Six wearable AI decomposition layers">
+            <button type="button" class="wa3d-layer-row" data-layer="sensing" style="--layer-color:#087f8c" aria-pressed="false"><span class="wa3d-ldot"></span><span class="wa3d-lname">1. Body Signals <small>What sensors record</small></span><span class="wa3d-lscore">116 datasets</span><span class="wa3d-lbar"><i style="width:100.0%"></i></span></button><button type="button" class="wa3d-layer-row" data-layer="representation" style="--layer-color:#2554cc" aria-pressed="false"><span class="wa3d-ldot"></span><span class="wa3d-lname">2. AI Models <small>Learn across devices</small></span><span class="wa3d-lscore">102 models</span><span class="wa3d-lbar"><i style="width:87.9%"></i></span></button><button type="button" class="wa3d-layer-row" data-layer="measure" style="--layer-color:#0f766e" aria-pressed="false"><span class="wa3d-ldot"></span><span class="wa3d-lname">3. Health Scores <small>Track risk &amp; state</small></span><span class="wa3d-lscore">35 measures</span><span class="wa3d-lbar"><i style="width:30.2%"></i></span></button><button type="button" class="wa3d-layer-row" data-layer="causal" style="--layer-color:#5266c8" aria-pressed="false"><span class="wa3d-ldot"></span><span class="wa3d-lname">4. What-If Causal <small>Does action help?</small></span><span class="wa3d-lscore">61 methods</span><span class="wa3d-lbar"><i style="width:52.6%"></i></span></button><button type="button" class="wa3d-layer-row" data-layer="action" style="--layer-color:#7e5ca8" aria-pressed="false"><span class="wa3d-ldot"></span><span class="wa3d-lname">5. Action &amp; Twins <small>Nudge or simulate</small></span><span class="wa3d-lscore">40 studies</span><span class="wa3d-lbar"><i style="width:34.5%"></i></span></button><button type="button" class="wa3d-layer-row" data-layer="evidence" style="--layer-color:#b97936" aria-pressed="false"><span class="wa3d-ldot"></span><span class="wa3d-lname">6. Proof Check <small>Lab vs. real clinic</small></span><span class="wa3d-lscore">42 infra · 45 watch</span><span class="wa3d-lbar"><i style="width:75.0%"></i></span></button>
+          </div>
+
+          <div class="wa3d-detail-card" id="wa3d-detail">
+            <h4><span id="wa3d-detail-title">Quick Brief · All 6 layers</span><span id="wa3d-detail-tag" class="wa3d-detail-tag">Benchmarks &amp; cohorts · Clinical utility bounded</span></h4>
+            <p id="wa3d-detail-now"><span class="wa3d-pill-lbl lbl-now">FRONTIER NOW</span> OpenMHC (NeurIPS 2026, 67M hrs) tests foundation models openly against XGBoost, while late-2026 npj studies detect 52-week ALS gait loss and multi-organ CKM Health Age.</p>
+            <p id="wa3d-detail-problem"><span class="wa3d-pill-lbl lbl-prob">OPEN PROBLEM</span> Tuned classical models like XGBoost still rival large wearable foundation models on messy consumer logs, and strap contact pressure silently confounds PPG.</p>
+            <p id="wa3d-detail-limit"><span class="wa3d-pill-lbl lbl-warn">WATCH OUT</span> High benchmark scores on one clean cohort often drop across devices, years, or consumer APIs (Fitbit craving AUROC ~0.57–0.62).</p>
+          </div>
+
+          <div class="wa3d-readout" aria-label="Synchronized cross-layer slice readout">
+            <div><span>Layer 1 · Signal</span><b id="wa3d-ro-a">83 bpm · 194 ms</b></div>
+            <div><span>Layer 3/4 · State</span><b id="wa3d-ro-b">Risk score 0.62</b></div>
+            <div><span>Layer 5 · Action</span><b id="wa3d-ro-c">Passive watch</b></div>
+          </div>
+
+          <div class="wa3d-paper-chips" id="wa3d-links" aria-label="Verified source papers for this column">
+            <a href="prediction.html#signal-openmhc-neurips-2026">OpenMHC (NeurIPS 2026)</a><a href="prediction.html#signal-als-wearable-gait-2026">ALS gait (npj Dec 2026)</a><a href="prediction.html#signal-ckm-wearable-age-2026">CKM Health Age (npj Nov 2026)</a><a href="prediction.html#signal-ppg-contact-pressure-2026">PPG pressure (npj Nov 2026)</a>
+          </div>
+
+          <div class="wa3d-foot-links">
+            <a id="wa3d-col-link" href="prediction.html#column-tree">Open column timeline →</a>
+            <a id="wa3d-lib-link" href="library.html">Filter in library →</a>
+          </div>
+        </aside>
+      </div>
+      <noscript><p class="wa3d-noscript">Enable JavaScript to rotate and decompose the 3D Wearable AI stack. All four research columns and 441 source records remain fully readable in the <a href="columns.html">research columns</a> and <a href="sources.html">text directory</a>.</p></noscript>
+    </section><section class="home-directory" aria-labelledby="home-columns"><p class="eyebrow">CHOOSE A RESEARCH COLUMN</p><h2 id="home-columns">Four areas of wearable AI research</h2><p>Start with a research tree, then read the trends and complete literature for that area.</p><div class="page-directory"><a class="directory-card" href="prediction.html" style="--theme:#087f8c"><span>COLUMN 01</span><h3>Health modeling &amp; disease prediction</h3><p>From human activity recognition to health modeling: body signals, digital measures and models for monitoring health and predicting disease risk.</p><b>Explore this topic</b></a><a class="directory-card" href="intervention.html" style="--theme:#5266c8"><span>COLUMN 02</span><h3>Intervention &amp; counterfactual reasoning</h3><p>Use wearable data and health records to compare possible actions, design adaptive support and test treatment effects.</p><b>Explore this topic</b></a><a class="directory-card" href="digital-twins.html" style="--theme:#9264b5"><span>COLUMN 03</span><h3>Personal digital twins &amp; simulation</h3><p>Models of an individual&#x27;s changing physiology, updated with personal data to simulate possible trajectories and treatment choices.</p><b>Explore this topic</b></a><a class="directory-card" href="mixed-reality.html" style="--theme:#b97936"><span>COLUMN 04</span><h3>Smart wearables &amp; mixed reality</h3><p>Wearable sensing, body input and mixed reality as potential ways to display and interact with a personal digital twin.</p><b>Explore this topic</b></a></div></section><section class="home-publications" aria-labelledby="home-publications-title"><p class="eyebrow">READING UPDATE · 28 DECEMBER 2026</p><h2 id="home-publications-title">New journal and conference papers</h2><p>22 added papers from Nature Portfolio, Science Advances, PNAS Nexus and the 2026 NeurIPS, ICML and ICLR conferences, plus a conference update for GlucoFM. Publication dates, website addition dates and manuscript revisions are shown with each paper.</p><div class="home-publication-grid"><article class="home-publication" style="--theme:#087f8c"><h3>Health modeling &amp; disease prediction</h3><p>December additions add the 67M-hour OpenMHC benchmark (NeurIPS 2026), 52-week ALS wearable gait endpoints, multi-organ CKM Health Age (npj Digital Medicine) and the 29-study PPG contact-pressure confounder review (npj Biosensing).</p><div><a href="prediction.html#signal-openmhc-neurips-2026">OpenMHC benchmark</a><a href="prediction.html#signal-als-wearable-gait-2026">ALS longitudinal wearable gait</a><a href="prediction.html#signal-ckm-wearable-age-2026">CKM wearable Health Age</a><a href="prediction.html#signal-ppg-contact-pressure-2026">PPG contact-pressure confounder</a></div><a class="home-paper-index" href="prediction.html#column-new-papers">All new reading in this column</a><a class="home-3d-jump" href="#explore-3d" data-load-case="prediction">Inspect in 3D ↑</a></article><article class="home-publication" style="--theme:#5266c8"><h3>Intervention &amp; counterfactual reasoning</h3><p>Personal Health Agent (Nature) coordinates wearable analysis and coaching, EEG movement-error detection targets closed-loop stimulation, and a December Science Advances randomized pilot tests digital-avatar-guided post-stroke rehabilitation.</p><div><a href="intervention.html#signal-pha-nature-2026">Personal Health Agent</a><a href="intervention.html#signal-eeg-movement-errors-2026">EEG movement-error feedback</a><a href="intervention.html#signal-stroke-digital-avatar-2026">Post-stroke generative digital avatar</a></div><a class="home-paper-index" href="intervention.html#column-new-papers">All new reading in this column</a><a class="home-3d-jump" href="#explore-3d" data-load-case="intervention">Inspect in 3D ↑</a></article><article class="home-publication" style="--theme:#9264b5"><h3>Personal digital twins &amp; simulation</h3><p>December adds a Science Advances wearable-informed post-stroke digital avatar tested in a 28-day randomized pilot and a PNAS Nexus verification framework for brain neural digital twins, alongside adaptive ICU glucose updates.</p><div><a href="digital-twins.html#signal-stroke-digital-avatar-2026">Post-stroke generative digital avatar</a><a href="digital-twins.html#signal-brain-digital-twin-2026">Brain neural digital twin framework</a><a href="digital-twins.html#signal-septic-glucose-twin-2026">Adaptive ICU glucose twin</a></div><a class="home-paper-index" href="digital-twins.html#column-new-papers">All new reading in this column</a><a class="home-3d-jump" href="#explore-3d" data-load-case="twin">Inspect in 3D ↑</a></article><article class="home-publication" style="--theme:#b97936"><h3>Smart wearables &amp; mixed reality</h3><p>December adds closed-loop recyclable soft e-skin pressure sensors (Nature Communications) alongside 14-day dry EMG electrodes, magnetic muscle tracking and touch-sensitive textile displays.</p><div><a href="mixed-reality.html#signal-recyclable-eskin-2026">Closed-loop recyclable e-skin</a><a href="mixed-reality.html#signal-magnetic-muscle-interface-2026">Magnetic muscle sensing</a><a href="mixed-reality.html#signal-pixel-fibre-nature-2026">Touch-sensitive textile display</a></div><a class="home-paper-index" href="mixed-reality.html#column-new-papers">All new reading in this column</a><a class="home-3d-jump" href="#explore-3d" data-load-case="interface">Inspect in 3D ↑</a></article></div></section><section id="start-here" class="wa-start-section" aria-labelledby="start-here-title">
+      <div class="wa-band">
+        <div>
+          <h2 id="start-here-title">New to Wearable AI? 3 Rules to Read This Atlas</h2>
+          <p>Before diving into individual papers, keep these three plain-English distinctions in mind.</p>
+        </div>
+        <a href="guide.html">Read full research guide →</a>
+      </div>
+      <div class="wa-concepts">
+        <details name="wa-intro" open>
+          <summary>1. Signals → Models → Action → Proof<small>Every wearable AI paper solves one slice of this stack</small></summary>
+          <div>
+            <svg viewBox="0 0 310 70" role="img" aria-label="Wearable waveform decomposed into representation, risk measure, and diverging counterfactual trajectory">
+              <path d="M6 42 L20 42 L25 14 L31 54 L37 32 L46 42 L62 42 L67 16 L73 52 L79 34 L88 42" fill="none" stroke="#087f8c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M106 36 H130" stroke="#9aa7bd" stroke-width="1.7" stroke-dasharray="3 3"/>
+              <rect x="138" y="20" width="46" height="32" rx="7" fill="#edf3ff" stroke="#2554cc" stroke-width="1.6"/>
+              <text x="161" y="40" text-anchor="middle" fill="#181e3b" font-weight="650" font-size="10.5">AI</text>
+              <path d="M192 36 H214" stroke="#9aa7bd" stroke-width="1.7" stroke-dasharray="3 3"/>
+              <path d="M220 44 C244 42, 266 28, 298 16" fill="none" stroke="#5266c8" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M220 44 C246 46, 268 48, 298 52" fill="none" stroke="#b97936" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+              <text x="8" y="66" fill="#4b617a" font-size="10">Raw signal</text>
+              <text x="142" y="66" fill="#4b617a" font-size="10">Model</text>
+              <text x="218" y="66" fill="#4b617a" font-size="10">What-if Δ action</text>
+            </svg>
+            <p>Most confusion happens when papers mix layers. Use the <a href="#explore-3d">3D stack above</a> to check whether a paper improves raw sensing, model transfer, risk scoring, causal action, or clinical trials.</p>
+          </div>
+        </details>
+        <details name="wa-intro">
+          <summary>2. Why High Prediction Accuracy ≠ Clinical Impact<small>Predicting risk is easier than proving an intervention helps</small></summary>
+          <div>
+            <b>Prediction flags who might be at risk</b>
+            <p>Even an accurate smartwatch risk score cannot prove that sending alerts or coaching improves health.</p>
+            <b>Causal studies &amp; RCTs test whether acting helps</b>
+            <p>Look for micro-randomized trials (MRTs), counterfactual designs, or prospective randomized trials — and always check null trials too.</p>
+            <p><a href="evidence.html">Compare study designs &amp; claims →</a></p>
+          </div>
+        </details>
+        <details name="wa-intro">
+          <summary>3. Coverage Counts ≠ Clinical Approval<small>396 accepted · 45 watchlist · 22 recent 2026 notes</small></summary>
+          <div>
+            <b>Frozen core registry + dated 2026 updates</b>
+            <p>Core atlas metadata is frozen at <code>2026-09-02</code> so totals stay reproducible, while November and December 2026 journal/conference additions are dated separately with explicit limits.</p>
+            <p><a href="sources.html">Open complete text directory →</a></p>
+          </div>
+        </details>
+      </div>
+    </section><section id="research-path" class="home-research-path" aria-labelledby="research-path-title">
       <p class="eyebrow">HOW THE FOUR AREAS RELATE</p>
       <h2 id="research-path-title">Activity recognition is the foundation. The four columns ask different questions.</h2>
       <div class="home-origin"><b>Starting point: human activity recognition</b><p>Inertial sensors identify actions such as walking, sitting and standing. These methods and datasets provide a foundation for studying behaviour and health.</p><a href="https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones" target="_blank" rel="noreferrer">Example: UCI HAR</a></div>
@@ -75,4 +306,4 @@
   </footer><aside class="detail-shelf" id="detail-shelf" aria-hidden="true" aria-labelledby="detail-title">
     <button class="shelf-close" type="button" aria-label="Close details">×</button>
     <div class="shelf-content"></div>
-  </aside><div class="shelf-backdrop" hidden></div><script>window.ATLAS_ANCHOR_PAGES={"overview": "index.html", "home-title": "index.html", "home-columns": "index.html", "home-publications-title": "index.html", "research-path": "index.html", "research-path-title": "index.html", "reading-terms": "guide.html", "taxonomy": "guide.html", "capability-caption": "guide.html", "taxonomy-caption": "guide.html", "story": "story.html", "people-field-label": "story.html", "shirtGradient": "story.html", "trouserGradient": "story.html", "softShadow": "story.html", "glow": "story.html", "signals": "story.html", "representations": "story.html", "lifecycle-story": "story.html", "resource-types-story": "story.html", "evidence": "story.html", "review-depth-story": "story.html", "model-landscape": "models.html", "model-landscape-title": "models.html", "model-landscape-caption": "models.html", "research-map": "history.html", "research-map-title": "history.html", "evolution-stream": "history.html", "stream-tooltip": "history.html", "quant-evolution-caption": "history.html", "evolution-caption": "history.html", "evidence-map": "evidence.html", "evidence-viz-title": "evidence.html", "evidence-profile-title": "evidence.html", "evidence-profile-bars": "evidence.html", "claim-support-title": "evidence.html", "curation": "evidence.html", "explore": "library.html", "search": "library.html", "type-filter": "library.html", "modality-filter": "library.html", "evidence-filter": "library.html", "year-filter": "library.html", "group-filter": "library.html", "result-count": "library.html", "atlas-viewport": "library.html", "node-map": "library.html", "record-list": "library.html", "lifecycle-type-matrix": "compare.html", "family-summary": "compare.html", "family-tabs": "compare.html", "family-browser": "compare.html", "dataset-count": "compare.html", "dataset-search": "compare.html", "dataset-toggle": "compare.html", "dataset-table-body": "compare.html", "evidence-causal-matrix": "compare.html", "watchlist-count": "compare.html", "watchlist-search": "compare.html", "watchlist-status": "compare.html", "watchlist-list": "compare.html", "watchlist-toggle": "compare.html", "resources": "compare.html", "intelligence": "columns.html", "trend-prediction": "prediction.html", "trend-intervention": "intervention.html", "trend-twin": "digital-twins.html", "trend-interface": "mixed-reality.html", "comparison-lab": "compare.html", "community": "columns.html"};</script><script src="navigation.js?v=aa216659c995"></script><script src="app.js?v=ca5d3d441d88"></script></body></html>
+  </aside><div class="shelf-backdrop" hidden></div><script>window.ATLAS_ANCHOR_PAGES={"overview": "index.html", "home-title": "index.html", "hero-3d-stage": "index.html", "hero-3d-canvas": "index.html", "hero-3d-pause": "index.html", "frontier-brief": "index.html", "frontier-brief-title": "index.html", "explore-3d": "index.html", "wa3d-heading": "index.html", "wa3d-story-strip": "index.html", "wa3d-story-text": "index.html", "wa3d-root": "index.html", "wa3d-leg-a": "index.html", "wa3d-leg-b": "index.html", "wa3d-canvas": "index.html", "wa3d-axis-note": "index.html", "wa3d-zoom-in": "index.html", "wa3d-zoom-out": "index.html", "wa3d-tour": "index.html", "wa3d-play": "index.html", "wa3d-time-out": "index.html", "wa3d-time": "index.html", "wa3d-explode-out": "index.html", "wa3d-explode": "index.html", "wa3d-badge": "index.html", "wa3d-title": "index.html", "wa3d-best-fit": "index.html", "wa3d-kpi-records": "index.html", "wa3d-kpi-signals": "index.html", "wa3d-show-all": "index.html", "wa3d-detail": "index.html", "wa3d-detail-title": "index.html", "wa3d-detail-tag": "index.html", "wa3d-detail-now": "index.html", "wa3d-detail-problem": "index.html", "wa3d-detail-limit": "index.html", "wa3d-ro-a": "index.html", "wa3d-ro-b": "index.html", "wa3d-ro-c": "index.html", "wa3d-links": "index.html", "wa3d-col-link": "index.html", "wa3d-lib-link": "index.html", "home-columns": "index.html", "home-publications-title": "index.html", "start-here": "index.html", "start-here-title": "index.html", "research-path": "index.html", "research-path-title": "index.html", "reading-terms": "guide.html", "taxonomy": "guide.html", "capability-caption": "guide.html", "taxonomy-caption": "guide.html", "story": "story.html", "people-field-label": "story.html", "shirtGradient": "story.html", "trouserGradient": "story.html", "softShadow": "story.html", "glow": "story.html", "signals": "story.html", "representations": "story.html", "lifecycle-story": "story.html", "resource-types-story": "story.html", "evidence": "story.html", "review-depth-story": "story.html", "model-landscape": "models.html", "model-landscape-title": "models.html", "model-landscape-caption": "models.html", "history-3d": "history.html", "history-3d-title": "history.html", "wa3d-history-canvas": "history.html", "wa3d-bin-out": "history.html", "wa3d-bin-slider": "history.html", "wa3d-history-readout": "history.html", "research-map": "history.html", "research-map-title": "history.html", "evolution-stream": "history.html", "stream-tooltip": "history.html", "quant-evolution-caption": "history.html", "evolution-caption": "history.html", "evidence-map": "evidence.html", "evidence-viz-title": "evidence.html", "evidence-profile-title": "evidence.html", "evidence-profile-bars": "evidence.html", "claim-support-title": "evidence.html", "curation": "evidence.html", "explore": "library.html", "search": "library.html", "type-filter": "library.html", "modality-filter": "library.html", "evidence-filter": "library.html", "year-filter": "library.html", "group-filter": "library.html", "result-count": "library.html", "atlas-viewport": "library.html", "node-map": "library.html", "record-list": "library.html", "lifecycle-type-matrix": "compare.html", "family-summary": "compare.html", "family-tabs": "compare.html", "family-browser": "compare.html", "dataset-count": "compare.html", "dataset-search": "compare.html", "dataset-toggle": "compare.html", "dataset-table-body": "compare.html", "evidence-causal-matrix": "compare.html", "watchlist-count": "compare.html", "watchlist-search": "compare.html", "watchlist-status": "compare.html", "watchlist-list": "compare.html", "watchlist-toggle": "compare.html", "resources": "compare.html", "intelligence": "columns.html", "trend-prediction": "prediction.html", "trend-intervention": "intervention.html", "trend-twin": "digital-twins.html", "trend-interface": "mixed-reality.html", "comparison-lab": "compare.html", "community": "columns.html"};</script><script src="navigation.js?v=aa216659c995"></script><script src="app.js?v=ca5d3d441d88"></script><script src="explorer3d-data.js?v=45c5e7f0bb7e"></script><script src="hero3d.js?v=4a83fccea340"></script><script src="explorer3d.js?v=9ea049ea096d"></script></body></html>

@@ -12,7 +12,8 @@ def merge_updates(radar, additions):
     assert len(new_ids) == len(set(new_ids)), 'Duplicate new paper ID'
     assert not prior_ids.intersection(new_ids), 'A reading note already exists'
     for item in additions['signals']:
-        assert item['added_on'] == additions['reviewed_on']
+        added = date.fromisoformat(item['added_on'])
+        assert added <= reviewed
         assert item['venue'] and item['publication_status'] and item['short_name']
     result.update({key:copy.deepcopy(additions[key]) for key in
                    ('reviewed_on', 'window', 'coverage_note', 'assessments')})

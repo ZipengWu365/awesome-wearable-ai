@@ -34,11 +34,49 @@
 <meta name="twitter:image:alt" content="Wearable AI research illustration">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://wearable.timeinfra.tech/history.html#webpage","url":"https://wearable.timeinfra.tech/history.html","name":"Research through time \u00b7 Awesome Wearable AI","description":"Trace wearable AI research through publication years, datasets, model families and study milestones, with explicit limits on chronological interpretation.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://wearable.timeinfra.tech/#website","url":"https://wearable.timeinfra.tech/","name":"Awesome Wearable AI"}}</script>
 <link rel="stylesheet" href="navigation.css?v=03d1765407e8">
+<link rel="stylesheet" href="explorer3d.css?v=d93f61b27402">
 </head>
 <body class="page-interior" data-scene="0"><a class="skip-link" href="#page-content">Skip to page content</a><header class="site-header">
-<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Awesome Wearable AI</span></a>
+<div class="brand-cluster"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Awesome Wearable AI</span></a><a class="ecosystem-pill" href="https://timeinfra.tech/" target="_blank" rel="noreferrer" title="Part of the TimeInfra ecosystem"><span aria-hidden="true">←</span> TimeInfra</a></div>
 <nav id="primary-navigation" aria-label="Primary navigation"><a href="./">Home</a><a href="columns.html">Research columns</a><a href="guide.html">Research guide</a><a href="evidence.html">Evidence</a><a href="library.html">Library</a><a href="sources.html">Text sources</a><a class="nav-github" href="https://github.com/ZipengWu365/awesome-wearable-ai" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
-<button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">Menu</button></header><main id="page-content"><div class="page-intro"><nav aria-label="Breadcrumb"><a href="guide.html">Research guide</a><span aria-hidden="true"> / </span><span>Research through time</span></nav><h1>Research through time</h1><p>A visual overview of the repository. For the full paper-by-paper history, open a research column.</p></div><nav class="page-shortcuts" aria-label="Research guide pages"><a href="guide.html">Lifecycle &amp; taxonomy</a><a href="story.html">Animated explanation</a><a href="models.html">Sensor &amp; model families</a><a href="history.html">Research through time</a></nav><section class="evolution-section" id="research-map" aria-labelledby="research-map-title">
+<button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">Menu</button></header><main id="page-content"><div class="page-intro"><nav aria-label="Breadcrumb"><a href="guide.html">Research guide</a><span aria-hidden="true"> / </span><span>Research through time</span></nav><h1>Research through time</h1><p>A visual overview of the repository. Explore the 3D chronological strata below or open any research column for the full paper-by-paper timeline.</p></div><nav class="page-shortcuts" aria-label="Research guide pages"><a href="guide.html">Lifecycle &amp; taxonomy</a><a href="story.html">Animated explanation</a><a href="models.html">Sensor &amp; model families</a><a href="history.html">Research through time</a></nav><section id="history-3d" class="wa3d-history-section" aria-labelledby="history-3d-title">
+      <div class="wa-band">
+        <div>
+          <p class="eyebrow">3D CHRONOLOGICAL CORPUS STRATA · 441 RECORDS</p>
+          <h2 id="history-3d-title">Explore the four research columns in 3D time depth</h2>
+          <p>Rotate the four extruded publication strata across 1980–2026 to compare corpus growth across Prediction, Intervention, Digital Twins, and Mixed Reality. Counts show repository coverage, not field-wide totals.</p>
+        </div>
+        <a href="columns.html">Open full paper timelines →</a>
+      </div>
+      <div class="wa3d-history-shell">
+        <div class="wa3d-history-bar">
+          <div class="wa3d-strata-filters" role="group" aria-label="Isolate a research column in 3D">
+            <button type="button" class="wa3d-strata-btn" data-route="all" style="--route-color:#181e3b" aria-pressed="true"><span class="wa3d-ldot"></span><span>All 4 columns</span><small>441</small></button>
+            <button type="button" class="wa3d-strata-btn" data-route="prediction" style="--route-color:#087f8c" aria-pressed="false"><span class="wa3d-ldot"></span><span>01 · Prediction</span><small>321</small></button><button type="button" class="wa3d-strata-btn" data-route="intervention" style="--route-color:#5266c8" aria-pressed="false"><span class="wa3d-ldot"></span><span>02 · Intervention</span><small>95</small></button><button type="button" class="wa3d-strata-btn" data-route="twin" style="--route-color:#9264b5" aria-pressed="false"><span class="wa3d-ldot"></span><span>03 · Digital Twins</span><small>2</small></button><button type="button" class="wa3d-strata-btn" data-route="interface" style="--route-color:#b97936" aria-pressed="false"><span class="wa3d-ldot"></span><span>04 · Mixed Reality</span><small>23</small></button>
+          </div>
+          <div class="wa3d-cam-group" role="group" aria-label="3D strata view">
+            <button type="button" class="wa3d-hcam-btn" data-hview="iso" aria-pressed="true">3D Iso</button>
+            <button type="button" class="wa3d-hcam-btn" data-hview="front" aria-pressed="false">Timeline</button>
+            <button type="button" class="wa3d-hcam-btn" data-hview="top" aria-pressed="false">Top</button>
+            <button type="button" class="wa3d-hcam-btn" data-hview="reset" aria-pressed="false">Reset</button>
+          </div>
+        </div>
+        <div class="wa3d-history-canvas-wrap">
+          <canvas id="wa3d-history-canvas" role="img" aria-label="Interactive 3D chronological strata showing all 441 repository records distributed across publication bins from 1980 to 2026 and four wearable AI research columns."></canvas>
+          <div class="wa3d-axis-note">Drag to orbit · X: Publication period (1980–2026) · Y: Records · Z: 4 Research Columns</div>
+        </div>
+        <div class="wa3d-history-footer">
+          <div class="wa3d-slider-field">
+            <div class="wa3d-slider-head">
+              <label for="wa3d-bin-slider">Inspect publication period</label>
+              <output id="wa3d-bin-out" for="wa3d-bin-slider">2026</output>
+            </div>
+            <input id="wa3d-bin-slider" type="range" min="0" max="13" value="13" step="1">
+          </div>
+          <div class="wa3d-history-readout" id="wa3d-history-readout" aria-live="polite"></div>
+        </div>
+      </div>
+    </section><section class="evolution-section" id="research-map" aria-labelledby="research-map-title">
       <div class="evolution-heading">
         <div>
           <p class="eyebrow">FIGURE 03 · 396 ACCEPTED RECORDS · 1980–2026</p>
@@ -132,4 +170,4 @@
   </footer><aside class="detail-shelf" id="detail-shelf" aria-hidden="true" aria-labelledby="detail-title">
     <button class="shelf-close" type="button" aria-label="Close details">×</button>
     <div class="shelf-content"></div>
-  </aside><div class="shelf-backdrop" hidden></div><script src="navigation.js?v=aa216659c995"></script><script src="app.js?v=ca5d3d441d88"></script></body></html>
+  </aside><div class="shelf-backdrop" hidden></div><script src="navigation.js?v=aa216659c995"></script><script src="app.js?v=ca5d3d441d88"></script><script src="explorer3d-data.js?v=45c5e7f0bb7e"></script><script src="atlas3d.js?v=ceaa13801d6c"></script></body></html>

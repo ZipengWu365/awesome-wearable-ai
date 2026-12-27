@@ -111,7 +111,7 @@ class Fragments(HTMLParser):
 def header():
     links = "".join(f'<a href="{url}">{label}</a>' for url, label in NAV)
     return f'''<header class="site-header">
-<a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Awesome Wearable AI</span></a>
+<div class="brand-cluster"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Awesome Wearable AI</span></a><a class="ecosystem-pill" href="https://timeinfra.tech/" target="_blank" rel="noreferrer" title="Part of the TimeInfra ecosystem"><span aria-hidden="true">←</span> TimeInfra</a></div>
 <nav id="primary-navigation" aria-label="Primary navigation">{links}<a class="nav-github" href="https://github.com/ZipengWu365/awesome-wearable-ai" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">Menu</button></header>'''
 
@@ -121,9 +121,11 @@ def banner(title, text, parent="Home", parent_url="./"):
 
 
 def version_assets(html):
-    for name in ('styles.css', 'navigation.css', 'navigation.js', 'app.js'):
-        digest = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:12]
-        html = html.replace(f'"{name}"', f'"{name}?v={digest}"')
+    for name in ('styles.css', 'navigation.css', 'explorer3d.css', 'navigation.js', 'app.js', 'explorer3d-data.js', 'hero3d.js', 'explorer3d.js', 'atlas3d.js'):
+        path = ROOT / name
+        if path.exists():
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+            html = html.replace(f'"{name}"', f'"{name}?v={digest}"')
     return html
 
 
@@ -135,7 +137,7 @@ def theme_cards(payload, editorial):
     return '<div class="page-directory">' + "".join(cards) + '</div>'
 
 
-def publication_digest(payload, editorial):
+def publication_digest(payload, editorial, include_3d_jump=False):
     signals = {s['id']:s for s in payload['radar']['signals']}
     rows = []
     for route in payload['routes']:
@@ -144,12 +146,14 @@ def publication_digest(payload, editorial):
         for id in brief['latest_ids']:
             signal = signals[id.removeprefix('signal-')]
             links.append(f'<a href="{THEMES[route["id"]]}#{escape(id, quote=True)}">{escape(signal["short_name"])}</a>')
-        rows.append(f'<article class="home-publication" style="--theme:{route["color"]}"><h3>{escape(THEME_LABELS[route["id"]])}</h3><p>{escape(brief["latest_summary"])}</p><div>{"".join(links)}</div><a class="home-paper-index" href="{THEMES[route["id"]]}#column-new-papers">All new reading in this column</a></article>')
-    return '<section class="home-publications" aria-labelledby="home-publications-title"><p class="eyebrow">READING UPDATE · 13 NOVEMBER 2026</p><h2 id="home-publications-title">New journal and conference papers</h2><p>15 added papers from Nature Portfolio and the 2026 NeurIPS, ICML and ICLR conferences, plus a conference update for GlucoFM. Publication dates and manuscript revisions are shown with each paper.</p><div class="home-publication-grid">'+''.join(rows)+'</div></section>'
+        jump = f'<a class="home-3d-jump" href="#explore-3d" data-load-case="{route["id"]}">Inspect in 3D ↑</a>' if include_3d_jump else f'<a class="home-3d-jump" href="./#explore-3d">Explore in 3D ↗</a>'
+        rows.append(f'<article class="home-publication" style="--theme:{route["color"]}"><h3>{escape(THEME_LABELS[route["id"]])}</h3><p>{escape(brief["latest_summary"])}</p><div>{"".join(links)}</div><a class="home-paper-index" href="{THEMES[route["id"]]}#column-new-papers">All new reading in this column</a>{jump}</article>')
+    return '<section class="home-publications" aria-labelledby="home-publications-title"><p class="eyebrow">READING UPDATE · 28 DECEMBER 2026</p><h2 id="home-publications-title">New journal and conference papers</h2><p>22 added papers from Nature Portfolio, Science Advances, PNAS Nexus and the 2026 NeurIPS, ICML and ICLR conferences, plus a conference update for GlucoFM. Publication dates, website addition dates and manuscript revisions are shown with each paper.</p><div class="home-publication-grid">'+''.join(rows)+'</div></section>'
 
 
 def build():
     seo = runpy.run_path(str(ROOT / 'seo.py'))
+    explorer = runpy.run_path(str(ROOT / 'explorer3d.py'))
     page_head = seo['page_head']
     source = (ROOT / "templates/editorial.html").read_text()
     fragments = Fragments(source).parts
@@ -157,11 +161,14 @@ def build():
     data_match = re.search(r'<script id="research-data" type="application/json">(.*?)</script>', research, re.S)
     payload = json.loads(data_match.group(1))
     editorial = validate_editorial(json.loads((ROOT / 'editorial-briefs.json').read_text()), payload)
+    data_3d = explorer['build_3d_payload'](payload, editorial)
+    (ROOT / 'explorer3d-data.js').write_text(explorer['serialize_3d_data_js'](data_3d), encoding='utf-8')
     head = source[source.index("<head>"):source.index("</head>") + len("</head>")]
     footer = fragments[".site-footer"]
     shelf = fragments["detail-shelf"] + '<div class="shelf-backdrop" hidden></div>'
     cards = theme_cards(payload, editorial)
-    digest = publication_digest(payload, editorial)
+    digest_home = publication_digest(payload, editorial, include_3d_jump=True)
+    digest = publication_digest(payload, editorial, include_3d_jump=False)
     resource_panels = [("lifecycle", "Lifecycle matrix", ".matrix-card"), ("families", "Research families", ".family-browser-card"), ("datasets", "Datasets", ".dataset-table-card"), ("evidence", "Evidence crosswalk", ".evidence-crosswalk-card"), ("watchlist", "Watchlist", ".watchlist-card"), ("downloads", "Downloads", ".resource-hub-card")]
     resource_tabs = '<nav class="page-shortcuts resource-tabs" aria-label="Comparison pages">' + ''.join(f'<a href="compare.html?panel={key}">{label}</a>' for key,label,_ in resource_panels) + '</nav>'
     comparisons = '<section class="comparison-section"><div class="comparison-grid">' + ''.join(fragments[cls].replace('<article ', f'<article data-comparison-panel="{key}" ' + ('' if key=='lifecycle' else 'hidden '), 1) for key,_,cls in resource_panels) + '</div></section>'
@@ -169,12 +176,12 @@ def build():
     guide_links = '<nav class="page-shortcuts" aria-label="Research guide pages"><a href="guide.html">Lifecycle &amp; taxonomy</a><a href="story.html">Animated explanation</a><a href="models.html">Sensor &amp; model families</a><a href="history.html">Research through time</a></nav>'
     scene_links = '<nav class="page-shortcuts story-chapters" aria-label="Jump to a story chapter">' + ''.join(f'<a href="#{key}">{label}</a>' for key,label in [('signals','01 Signals'),('representations','02 Learned features'),('lifecycle-story','03 Lifecycle'),('resource-types-story','04 Resource types'),('evidence','05 Evidence'),('review-depth-story','06 Review depth')]) + '</nav>'
     pages = {
-        "index.html": ("Wearable AI research evolution", fragments["overview"] + landing + digest + fragments['research-path']),
-        "columns.html": ("Four research columns", banner("Four research columns", "Choose a topic for the November paper additions, research summaries and complete timeline.") + '<section class="directory-section">' + cards + '</section>'+digest),
+        "index.html": ("Wearable AI research evolution", explorer['hero_3d_html'](payload, editorial) + explorer['frontier_brief_html'](data_3d) + explorer['explorer_3d_html'](data_3d) + landing + digest_home + explorer['start_here_html'](payload) + fragments['research-path']),
+        "columns.html": ("Four research columns", banner("Four research columns", "Choose a topic for the November and December 2026 paper additions, research summaries and complete timeline.") + '<section class="directory-section">' + cards + '</section>'+digest),
         "guide.html": ("Research guide", banner("How wearable-AI research fits together", "Understand the lifecycle and technical roles before comparing individual studies.") + guide_links + fragments["reading-terms"] + fragments["taxonomy"]),
         "story.html": ("Animated research guide", banner("From body signals to decisions", "An optional visual explanation. Scroll through six scenes, or use the chapter links to go directly to a concept.", "Research guide", "guide.html") + guide_links + scene_links + fragments["story"]),
         "models.html": ("Sensor & model families", banner("Sensor & model families", "Browse the model landscape by signal and research family.", "Research guide", "guide.html") + guide_links + fragments["model-landscape"]),
-        "history.html": ("Research through time", banner("Research through time", "A visual overview of the repository. For the full paper-by-paper history, open a research column.", "Research guide", "guide.html") + guide_links + fragments["research-map"]),
+        "history.html": ("Research through time", banner("Research through time", "A visual overview of the repository. Explore the 3D chronological strata below or open any research column for the full paper-by-paper timeline.", "Research guide", "guide.html") + guide_links + explorer['history_3d_html'](data_3d) + fragments["research-map"]),
         "evidence.html": ("Evidence & study claims", banner("What does the evidence support?", "Compare study designs, claim types and the depth of the repository’s review.") + fragments["evidence-map"]),
         "library.html": ("Research library", banner("Search the research library", "Search the original 396 accepted records in the map or list. The research columns also include the November journal and conference additions and all 45 watchlist candidates.") + '<nav class="page-shortcuts" aria-label="Resource views"><a href="library.html">Interactive library</a><a href="compare.html">Comparison tables &amp; watchlist</a><a href="columns.html">New papers and research themes</a><a href="sources.html#intelligence">All source updates</a></nav>' + fragments["explore"]),
         "compare.html": ("Compare research resources", banner("Compare datasets, models and evidence", "Choose one focused table. The other views remain available from the navigation below.", "Library", "library.html") + resource_tabs + comparisons),
@@ -203,18 +210,23 @@ def build():
 
     for filename, (title, content) in pages.items():
         rendered_head = page_head(head, filename, title + ' · Awesome Wearable AI', DESCRIPTIONS[filename], 'CollectionPage' if filename in ('columns.html', 'library.html', 'compare.html') else 'WebPage')
-        rendered_head = rendered_head.replace('</head>', '<link rel="stylesheet" href="navigation.css">\n</head>')
+        rendered_head = rendered_head.replace('</head>', '<link rel="stylesheet" href="navigation.css">\n<link rel="stylesheet" href="explorer3d.css">\n</head>')
         intro_class = 'page-home' if filename == 'index.html' else 'page-interior'
         progress = '<div class="story-progress" aria-hidden="true"><span></span></div>' if filename == 'story.html' else ''
         old = '<script>window.ATLAS_ANCHOR_PAGES=' + json.dumps(owners) + ';</script>' if filename == 'index.html' else ''
-        rendered = '<!doctype html>\n<html lang="en">\n' + rendered_head + f'\n<body class="{intro_class}" data-scene="0"><a class="skip-link" href="#page-content">Skip to page content</a>' + header() + progress + '<main id="page-content">' + links(content, filename) + '</main>' + links(footer, filename) + shelf + old + '<script src="navigation.js"></script><script src="app.js"></script></body></html>\n'
+        extra_scripts = ''
+        if filename == 'index.html':
+            extra_scripts = '<script src="explorer3d-data.js"></script><script src="hero3d.js"></script><script src="explorer3d.js"></script>'
+        elif filename == 'history.html':
+            extra_scripts = '<script src="explorer3d-data.js"></script><script src="atlas3d.js"></script>'
+        rendered = '<!doctype html>\n<html lang="en">\n' + rendered_head + f'\n<body class="{intro_class}" data-scene="0"><a class="skip-link" href="#page-content">Skip to page content</a>' + header() + progress + '<main id="page-content">' + links(content, filename) + '</main>' + links(footer, filename) + shelf + old + '<script src="navigation.js"></script><script src="app.js"></script>' + extra_scripts + '</body></html>\n'
         (ROOT / filename).write_text(version_assets(rendered))
 
     # Dedicated routes, not one long page or a hash-based tab pretending to be a page.
     for theme, filename in THEMES.items():
         column = research.replace('<body>', f'<body data-column-page="{theme}">')
         column = re.sub(r'<header class="columns-header">.*?</header>', header(), column, count=1, flags=re.S)
-        column = column.replace('<style>/* Full-page', '<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="navigation.css"><style>/* Full-page')
+        column = column.replace('<style>/* Full-page', '<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="navigation.css"><link rel="stylesheet" href="explorer3d.css"><style>/* Full-page')
         column = column.replace('</body>', '<script src="navigation.js"></script></body>')
         title = THEME_LABELS[theme]
         column = re.sub(r'<div class="columns-intro">.*?</div>', '<div class="columns-intro"><p class="columns-kicker"><a href="columns.html">RESEARCH COLUMNS</a> / ' + escape(title.upper()) + '</p></div>', column, count=1, flags=re.S)
