@@ -111,7 +111,7 @@ class Fragments(HTMLParser):
 def header():
     links = "".join(f'<a href="{url}">{label}</a>' for url, label in NAV)
     return f'''<header class="site-header">
-<div class="brand-cluster"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Awesome Wearable AI</span></a><a class="ecosystem-pill" href="https://timeinfra.tech/" target="_blank" rel="noreferrer" title="Part of the TimeInfra ecosystem"><span aria-hidden="true">←</span> TimeInfra</a></div>
+<div class="brand-cluster"><a class="brand" href="./"><img class="ti-logo" src="assets/images/timeinfra-sphere.svg" width="32" height="32" alt=""><span>Awesome Wearable AI</span></a><a class="ecosystem-pill" href="https://timeinfra.tech/" target="_blank" rel="noreferrer" title="Part of the TimeInfra ecosystem">TimeInfra ↗</a></div>
 <nav id="primary-navigation" aria-label="Primary navigation">{links}<a class="nav-github" href="https://github.com/ZipengWu365/awesome-wearable-ai" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">Menu</button></header>'''
 
@@ -164,7 +164,11 @@ def build():
     data_3d = explorer['build_3d_payload'](payload, editorial)
     (ROOT / 'explorer3d-data.js').write_bytes(explorer['serialize_3d_data_js'](data_3d).encode('utf-8'))
     head = source[source.index("<head>"):source.index("</head>") + len("</head>")]
-    footer = fragments[".site-footer"]
+    head = head.replace('content="#f6f8f2"', 'content="#fbfbfe"')
+    footer = fragments[".site-footer"].replace(
+        '<span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>',
+        '<img class="ti-logo" src="assets/images/timeinfra-sphere.svg" width="26" height="26" alt="">',
+    )
     shelf = fragments["detail-shelf"] + '<div class="shelf-backdrop" hidden></div>'
     cards = theme_cards(payload, editorial)
     digest_home = publication_digest(payload, editorial, include_3d_jump=True)
@@ -176,7 +180,7 @@ def build():
     guide_links = '<nav class="page-shortcuts" aria-label="Research guide pages"><a href="guide.html">Lifecycle &amp; taxonomy</a><a href="story.html">Animated explanation</a><a href="models.html">Sensor &amp; model families</a><a href="history.html">Research through time</a></nav>'
     scene_links = '<nav class="page-shortcuts story-chapters" aria-label="Jump to a story chapter">' + ''.join(f'<a href="#{key}">{label}</a>' for key,label in [('signals','01 Signals'),('representations','02 Learned features'),('lifecycle-story','03 Lifecycle'),('resource-types-story','04 Resource types'),('evidence','05 Evidence'),('review-depth-story','06 Review depth')]) + '</nav>'
     pages = {
-        "index.html": ("Wearable AI research evolution", explorer['hero_3d_html'](payload, editorial) + explorer['frontier_brief_html'](data_3d) + explorer['explorer_3d_html'](data_3d) + landing + digest_home + explorer['start_here_html'](payload) + fragments['research-path']),
+        "index.html": ("Wearable AI research evolution", explorer['hero_3d_html'](payload, editorial) + explorer['frontier_brief_html'](data_3d) + explorer['explorer_3d_html'](data_3d) + landing + digest_home + explorer['start_here_html'](payload) + explorer['pyramid_architecture_html'](payload)),
         "columns.html": ("Four research columns", banner("Four research columns", "Choose a topic for the November and December 2026 paper additions, research summaries and complete timeline.") + '<section class="directory-section">' + cards + '</section>'+digest),
         "guide.html": ("Research guide", banner("How wearable-AI research fits together", "Understand the lifecycle and technical roles before comparing individual studies.") + guide_links + fragments["reading-terms"] + fragments["taxonomy"]),
         "story.html": ("Animated research guide", banner("From body signals to decisions", "An optional visual explanation. Scroll through six scenes, or use the chapter links to go directly to a concept.", "Research guide", "guide.html") + guide_links + scene_links + fragments["story"]),
@@ -210,7 +214,7 @@ def build():
 
     for filename, (title, content) in pages.items():
         rendered_head = page_head(head, filename, title + ' · Awesome Wearable AI', DESCRIPTIONS[filename], 'CollectionPage' if filename in ('columns.html', 'library.html', 'compare.html') else 'WebPage')
-        rendered_head = rendered_head.replace('</head>', '<link rel="stylesheet" href="navigation.css">\n<link rel="stylesheet" href="explorer3d.css">\n</head>')
+        rendered_head = rendered_head.replace('</head>', '<link rel="icon" href="assets/images/timeinfra-favicon.svg" type="image/svg+xml">\n<link rel="stylesheet" href="navigation.css">\n<link rel="stylesheet" href="explorer3d.css">\n</head>')
         intro_class = 'page-home' if filename == 'index.html' else 'page-interior'
         progress = '<div class="story-progress" aria-hidden="true"><span></span></div>' if filename == 'story.html' else ''
         old = '<script>window.ATLAS_ANCHOR_PAGES=' + json.dumps(owners) + ';</script>' if filename == 'index.html' else ''
@@ -220,19 +224,19 @@ def build():
         elif filename == 'history.html':
             extra_scripts = '<script src="explorer3d-data.js"></script><script src="atlas3d.js"></script>'
         rendered = '<!doctype html>\n<html lang="en">\n' + rendered_head + f'\n<body class="{intro_class}" data-scene="0"><a class="skip-link" href="#page-content">Skip to page content</a>' + header() + progress + '<main id="page-content">' + links(content, filename) + '</main>' + links(footer, filename) + shelf + old + '<script src="navigation.js"></script><script src="app.js"></script>' + extra_scripts + '</body></html>\n'
-        (ROOT / filename).write_text(version_assets(rendered))
+        (ROOT / filename).write_bytes(version_assets(rendered).replace('\r\n', '\n').encode('utf-8'))
 
     # Dedicated routes, not one long page or a hash-based tab pretending to be a page.
     for theme, filename in THEMES.items():
         column = research.replace('<body>', f'<body data-column-page="{theme}">')
         column = re.sub(r'<header class="columns-header">.*?</header>', header(), column, count=1, flags=re.S)
-        column = column.replace('<style>/* Full-page', '<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="navigation.css"><link rel="stylesheet" href="explorer3d.css"><style>/* Full-page')
+        column = column.replace('<style>/* Full-page', '<link rel="icon" href="assets/images/timeinfra-favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="navigation.css"><link rel="stylesheet" href="explorer3d.css"><style>/* Full-page')
         column = column.replace('</body>', '<script src="navigation.js"></script></body>')
         title = THEME_LABELS[theme]
         column = re.sub(r'<div class="columns-intro">.*?</div>', '<div class="columns-intro"><p class="columns-kicker"><a href="columns.html">RESEARCH COLUMNS</a> / ' + escape(title.upper()) + '</p></div>', column, count=1, flags=re.S)
         column_head = re.search(r'<head>.*?</head>', column, re.S).group(0)
         column = column.replace(column_head, page_head(column_head, filename, title + ' · Awesome Wearable AI', DESCRIPTIONS[filename], 'CollectionPage'), 1)
-        (ROOT / filename).write_text(version_assets(column))
+        (ROOT / filename).write_bytes(version_assets(column).replace('\r\n', '\n').encode('utf-8'))
     discovery = {filename: {'title': title, 'description': DESCRIPTIONS[filename]} for filename, (title, _) in pages.items()}
     discovery.update({filename: {'title': THEME_LABELS[theme], 'description': DESCRIPTIONS[filename]} for theme, filename in THEMES.items()})
     discovery['research-map.html'] = {'title': 'Wearable AI research intelligence', 'description': DESCRIPTIONS['research-map.html']}

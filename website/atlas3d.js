@@ -130,7 +130,9 @@
     ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
   }
   window.addEventListener('resize', resize);
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(canvas.parentElement);
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => requestAnimationFrame(resize)).observe(canvas.parentElement);
+  }
   resize();
 
   function makeProj(yaw, pitch) {

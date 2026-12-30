@@ -1,4 +1,4 @@
-"""Verify deterministic 3D data generation, anchor integrity, and built 3D pages."""
+"""Verify deterministic 4-Tier 3D Pyramid data, TimeInfra logo, anchor integrity, and built pages."""
 import hashlib
 import json
 from pathlib import Path
@@ -16,9 +16,13 @@ editorial = json.loads((ROOT / "editorial-briefs.json").read_text(encoding="utf-
 
 
 class Explorer3DTests(unittest.TestCase):
-    def test_3d_payload_preserves_exact_atlas_counts_and_valid_anchors(self):
+    def test_3d_payload_preserves_4_tier_pyramid_exact_counts_and_valid_anchors(self):
         data = explorer["build_3d_payload"](payload, editorial)
-        self.assertEqual(len(data["layers"]), 6)
+        self.assertEqual(len(data["layers"]), 4)
+        self.assertEqual(
+            [ly["id"] for ly in data["layers"]],
+            ["tier1_sensing", "tier2_modeling", "tier3_intervention", "tier4_twin"],
+        )
         self.assertEqual(len(data["scenarios"]), 4)
         self.assertEqual(data["meta"]["accepted"], 396)
         self.assertEqual(data["meta"]["watchlist"], 45)
@@ -29,6 +33,11 @@ class Explorer3DTests(unittest.TestCase):
         valid_ids = {r["id"] for r in payload["records"]} | {"signal-" + s["id"] for s in payload["radar"]["signals"]}
         for scenario in data["scenarios"]:
             self.assertGreaterEqual(len(scenario["links"]), 3)
+            self.assertEqual(len(scenario["series"]["proofStages"]), 4)
+            self.assertEqual(
+                set(scenario["tierProof"].keys()),
+                {"tier1_sensing", "tier2_modeling", "tier3_intervention", "tier4_twin"},
+            )
             for link in scenario["links"]:
                 self.assertIn(link["anchor"], valid_ids)
                 self.assertTrue(link["href"].endswith("#" + link["anchor"]))
@@ -39,11 +48,16 @@ class Explorer3DTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(js1.encode("utf-8")).hexdigest(), hashlib.sha256(js2.encode("utf-8")).hexdigest())
         self.assertNotIn("</script>", js1)
 
-    def test_built_pages_embed_3d_widgets_and_timeinfra_ecosystem_link(self):
+    def test_built_pages_embed_4_tier_pyramid_timeinfra_logo_and_clean_hero(self):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("From body signal", home)
+        self.assertNotIn("real health action", home)
+        self.assertIn('assets/images/timeinfra-sphere.svg', home)
+        self.assertIn('assets/images/timeinfra-favicon.svg', home)
         self.assertIn('id="hero-3d-canvas"', home)
         self.assertIn('id="frontier-brief"', home)
         self.assertIn('id="wa3d-canvas"', home)
+        self.assertIn('id="wa3d-proof-panel"', home)
         self.assertIn('id="wa3d-story-strip"', home)
         self.assertIn('id="start-here"', home)
         self.assertIn('28 DECEMBER 2026', home)
@@ -52,9 +66,13 @@ class Explorer3DTests(unittest.TestCase):
         self.assertIn('explorer3d.js?v=', home)
         self.assertIn('hero3d.js?v=', home)
 
+        self.assertTrue((ROOT / "assets/images/timeinfra-sphere.svg").is_file())
+        self.assertTrue((ROOT / "assets/images/timeinfra-favicon.svg").is_file())
+
         history = (ROOT / "history.html").read_text(encoding="utf-8")
         self.assertIn('id="wa3d-history-canvas"', history)
         self.assertIn('atlas3d.js?v=', history)
+        self.assertIn('assets/images/timeinfra-sphere.svg', history)
 
 
 if __name__ == "__main__":
